@@ -8,7 +8,7 @@ R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised editio
 Math. (2) 185 (2017), 131–227 (arXiv:1504.02043), for hyperplanes; and Rellich–Kondrachov
 compactness with compact boundary trace on the unit ball.
 
-The library has about 34,000 lines of Lean. It is sorry-free, and each of the nine headline
+The library has about 37,000 lines of Lean. It is sorry-free, and each of the nine headline
 theorems below depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 (`#print axioms`, checked in CI).
 
@@ -97,7 +97,12 @@ Supporting material includes the isodiametric inequality and `ℋⁿ = ℒⁿ`, 
 the sphere as normalized Hausdorff measure, Jones β-numbers, Fréchet–Kolmogorov compactness in
 `Lᵖ`, weak `L²` compactness, BV compactness and lower semicontinuity of total variation, the
 isoperimetric and relative isoperimetric inequalities, and a De Giorgi iteration toolkit
-(Caccioppoli inequalities, the De Giorgi `L^∞` lemma, oscillation decay).
+(Caccioppoli inequalities, the De Giorgi `L^∞` lemma, oscillation decay). It also contains the
+coarea formula for Lipschitz functions (EG Thm 5.9), `L¹` Poincaré inequalities for `C¹`
+functions on bounded convex sets, the relative isoperimetric inequality in bounded convex open
+sets, boxes and cubes, a countable family of test fields that computes total variation
+(measurability of variations in a parameter), and the slicing inequality for the perimeter by
+parallel coordinate hyperplanes (on subdomains with room).
 
 ## Build
 
@@ -127,10 +132,10 @@ exactly `propext`, `Classical.choice`, `Quot.sound`; and elaborates every challe
 plain-language statements), the pinned toolchain, the expected axioms, the AI-assistance
 disclosure and the comparator challenge inventory.
 
-`challenges/` contains three standalone comparator (`lake comparator`) challenge
-workspaces covering the nine theorems. In each, `Vocabulary.lean` imports Mathlib only and states
-the theorems with every notion defined inline, `Challenge.lean` is a self-contained copy of that
-vocabulary (importing Mathlib only) that states them with `sorry`, and
+`challenges/main-results` is a standalone comparator (`lake comparator`) challenge
+workspace covering the nine theorems. Its vocabulary modules import Mathlib only and state
+the theorems with every notion defined inline, `Challenge.lean` imports that vocabulary (and
+otherwise only Mathlib) and states them with `sorry`, and
 `Solution.lean` proves them from the library. Ordinary CI only elaborates these files. Exact
 statement equality and the permitted-axiom check are established by the release workflow
 `.github/workflows/release-comparator.yml`, which runs the pinned toolchain's
@@ -147,10 +152,11 @@ statement equality and the permitted-axiom check are established by the release 
 - `GMTFoundations/Reifenberg/`: β-numbers, the Reifenberg construction, and the discrete and
   rectifiable Reifenberg theorems.
 - `GMTFoundations/Perimeter/`: Gauss–Green pairs, density estimates, blow-ups, the structure
-  theorem, and Federer's criterion.
+  theorem, Federer's criterion, relative isoperimetric inequalities and hyperplane slicing.
 - `GMTFoundations/GMT/`: Hausdorff measure, the isodiametric inequality, the sphere measure,
   densities and rectifiable sets.
-- `GMTFoundations/BV/`: BV compactness and lower semicontinuity of total variation.
+- `GMTFoundations/BV/`: BV compactness, lower semicontinuity of total variation, and the coarea
+  formula.
 - `GMTFoundations/DeGiorgi/`: Caccioppoli inequalities and De Giorgi iteration.
 - `GMTFoundations/Measure/`, `GMTFoundations/Common/`: Lusin's theorem; divergence as a sum of
   partial derivatives.

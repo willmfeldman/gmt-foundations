@@ -145,7 +145,7 @@ jobs:
         run: ruby scripts/check-formalization-manifest.rb
       - name: Check challenge statements and solutions for sorry, axioms, and native_decide
         run: |
-          ! grep -nE '\bsorry\b|^axiom |\badmit\b|native_decide' challenges/*/Vocabulary.lean challenges/*/Solution.lean
+          ! grep -nE '\bsorry\b|^axiom |\badmit\b|native_decide' -r --include='*.lean' challenges/*/Vocabulary* challenges/*/Solution.lean
       # Elaboration shows each Challenge and Solution compiles against this
       # commit's library.  It is not a statement comparison; that is the
       # release Comparator workflow's job.

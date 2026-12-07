@@ -4,18 +4,31 @@ public import Vocabulary
 public import GMTFoundations
 
 /-!
-# Solution: structure theory of sets of locally finite perimeter
+# Solution: the nine headline theorems of GMTFoundations
 
-The trusted vocabulary of `Vocabulary.lean` agrees with the library's: `hausdorffN`, `divergence`,
-`IsSmoothTestField`, `IsCountablyRectifiable`, `HasDensity` and `essentialBoundary` are
-definitionally equal to their `GMTFoundations` counterparts; `IsGaussGreenPair` has the same
-fields (`isGaussGreenPair_iff`), hence the two `reducedBoundary` sets agree; and
-`GMTChallenge.HasLocallyFinitePerimeter` is the hypothesis of
-`GMTFoundations.hasLocallyFinitePerimeter_of_local`, whose conclusion is the library's
-`HasLocallyFinitePerimeter` (existence of a Gauss–Green pair).
+The trusted vocabulary of `Vocabulary.lean` agrees with the library's. For the Rellich and
+Reifenberg claims it is definitionally the library's, so the claims are the library theorems
+`GMTFoundations.rellich_trace_weak_compactness`, `GMTFoundations.discrete_reifenberg` and
+`GMTFoundations.rectifiable_reifenberg`.
+
+For the perimeter claims, `hausdorffN`, `divergence`, `IsSmoothTestField`,
+`IsCountablyRectifiable`, `HasDensity` and `essentialBoundary` are definitionally equal to their
+`GMTFoundations` counterparts; `IsGaussGreenPair` has the same fields (`isGaussGreenPair_iff`),
+hence the two `reducedBoundary` sets agree; and `GMTChallenge.HasLocallyFinitePerimeter` is the
+hypothesis of `GMTFoundations.hasLocallyFinitePerimeter_of_local`, whose conclusion is the
+library's `HasLocallyFinitePerimeter` (existence of a Gauss–Green pair).
 -/
 
 @[expose] public section
+
+theorem challenge_rellich_trace (n : ℕ) [NeZero n] : GMTChallenge.RellichTraceClaim n :=
+  GMTFoundations.rellich_trace_weak_compactness
+
+theorem challenge_discrete_reifenberg (n : ℕ) : GMTChallenge.DiscreteReifenbergClaim n :=
+  fun hn => GMTFoundations.discrete_reifenberg hn
+
+theorem challenge_rectifiable_reifenberg (n : ℕ) : GMTChallenge.RectifiableReifenbergClaim n :=
+  fun hn C => GMTFoundations.rectifiable_reifenberg hn C
 
 open MeasureTheory
 

@@ -50,6 +50,8 @@ public import GMTFoundations.GMT.ApproxTangent
 public import GMTFoundations.GMT.Density
 public import GMTFoundations.BV.TotalVariation
 public import GMTFoundations.BV.Compactness
+public import GMTFoundations.BV.Coarea
+public import GMTFoundations.BV.CountableTests
 public import GMTFoundations.DeGiorgi.DeGiorgiSeq
 public import GMTFoundations.DeGiorgi.Iteration
 public import GMTFoundations.DeGiorgi.Caccioppoli
@@ -70,6 +72,8 @@ public import GMTFoundations.Perimeter.Local
 public import GMTFoundations.Perimeter.Mollify
 public import GMTFoundations.Perimeter.Isoperimetric
 public import GMTFoundations.Perimeter.Poincare
+public import GMTFoundations.Perimeter.PoincareConvex
+public import GMTFoundations.Perimeter.RelativeIsoperimetric
 public import GMTFoundations.Perimeter.Slicing
 public import GMTFoundations.Perimeter.HalfSpace
 public import GMTFoundations.Perimeter.BlowUpScaling
@@ -80,6 +84,7 @@ public import GMTFoundations.Perimeter.ConeGraph
 public import GMTFoundations.Perimeter.Structure
 public import GMTFoundations.Perimeter.CriterionClaims
 public import GMTFoundations.Perimeter.CriterionLines
+public import GMTFoundations.Perimeter.HyperplaneSlicing
 public import GMTFoundations.Perimeter.Criterion
 public import GMTFoundations.Reifenberg.Beta
 public import GMTFoundations.Reifenberg.BestPlane

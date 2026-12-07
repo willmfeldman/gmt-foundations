@@ -1,30 +1,9 @@
 module
 
-public import Mathlib
+public import Vocabulary.Main
 
 /-!
 # Trusted statement: Rellich–Kondrachov compactness with compact boundary trace
-
-This file imports Mathlib only. It is the complete trusted surface of the `rellich-trace`
-challenge: `Challenge.lean` and `Solution.lean` both state `GMTChallenge.RellichTraceClaim`.
-
-`RellichTraceClaim n` says: a sequence of functions that are Lipschitz on the closed unit ball
-`B̄₁ ⊆ ℝⁿ` and bounded in `H¹(B₁)` has a subsequence that converges strongly in `L²(B₁)`, whose
-boundary values converge strongly in `L²(∂B₁)`, and whose gradients converge weakly in
-`L²(B₁; ℝⁿ)` to the weak gradient of the `L²` limit.
-
-This combines Rellich–Kondrachov compactness (L. C. Evans and R. F. Gariepy, *Measure Theory and
-Fine Properties of Functions*, revised edition, CRC Press, 2015, Theorem 4.11) with compactness of
-the boundary trace (for traces see ibid., Theorem 4.6), for Lipschitz functions on the unit ball.
-
-Vocabulary, all from Mathlib:
-* `gradient` is Mathlib's gradient (defined through `fderiv`, and `0` where `f` is not
-  differentiable). A function Lipschitz on `B̄₁` is differentiable a.e. in `B₁` (Rademacher), so
-  it is the a.e. gradient.
-* `sphereMeasure n` is Mathlib's surface measure on the unit sphere, `volume.toSphere`
-  (normalized so that its total mass is `n |B₁|`).
-* the weak gradient is expressed by integration by parts against smooth compactly supported
-  vector fields.
 -/
 
 @[expose] public section
@@ -36,20 +15,9 @@ open scoped RealInnerProductSpace ContDiff
 
 namespace GMTChallenge
 
-/-- The Euclidean space `ℝⁿ`. -/
-abbrev Rn (n : ℕ) := EuclideanSpace ℝ (Fin n)
-
 /-- The surface measure `σ` on the unit sphere `S^{n-1} ⊆ ℝⁿ` (Mathlib's `Measure.toSphere`). -/
 def sphereMeasure (n : ℕ) : Measure (sphere (0 : Rn n) 1) :=
   (volume : Measure (Rn n)).toSphere
-
-/-- The divergence `div ξ(x) = tr Dξ(x)` of a vector field `ξ : ℝⁿ → ℝⁿ`. -/
-def divergence {n : ℕ} (ξ : Rn n → Rn n) (x : Rn n) : ℝ :=
-  LinearMap.trace ℝ (Rn n) (fderiv ℝ ξ x : Rn n →ₗ[ℝ] Rn n)
-
-/-- `ξ ∈ C^∞_c(Ω; ℝⁿ)`: `ξ` is smooth and has compact support contained in `Ω`. -/
-def IsSmoothTestField {n : ℕ} (Ω : Set (Rn n)) (ξ : Rn n → Rn n) : Prop :=
-  ContDiff ℝ ∞ ξ ∧ HasCompactSupport ξ ∧ tsupport ξ ⊆ Ω
 
 /-- Rellich–Kondrachov compactness with compact trace on the unit ball of `ℝⁿ`, `n ≥ 1`.
 

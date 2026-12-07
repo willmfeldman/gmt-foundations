@@ -105,11 +105,23 @@ entries.each do |entry|
   imports = lambda do |f|
     File.file?(f) ? File.read(f).scan(/^\s*(?:public\s+)?(?:meta\s+)?import\s+(\S+)/).flatten : []
   end
-  mathlib_only = ->(names) { !names.empty? && names.all? { |n| n == 'Mathlib' || n.start_with?('Mathlib.') } }
-  failures << "#{path}: Vocabulary.lean must import Mathlib only" \
-    unless mathlib_only.call(imports.call(File.join(path, 'Vocabulary.lean')))
-  failures << "#{path}: Challenge.lean must import Mathlib only" \
-    unless mathlib_only.call(imports.call(File.join(path, 'Challenge.lean')))
+  # The vocabulary may be split into `Vocabulary/**/*.lean` (STANDARD §2a); its modules may import each
+  # other, and every other import of the vocabulary and of Challenge.lean must be Mathlib.
+  vocab_files = [File.join(path, 'Vocabulary.lean')] + Dir.glob(File.join(path, 'Vocabulary', '**', '*.lean')).sort
+  vocab_mods = vocab_files.select { |v| File.file?(v) }.map do |v|
+    v.delete_prefix("#{path}/").delete_suffix('.lean').tr('/', '.')
+  end
+  mathlib_or_vocab = lambda do |names|
+    !names.empty? && names.all? { |n| n == 'Mathlib' || n.start_with?('Mathlib.') || vocab_mods.include?(n) }
+  end
+  vocab_files.each do |v|
+    failures << "#{v}: the vocabulary must import Mathlib or its own Vocabulary modules only" \
+      unless mathlib_or_vocab.call(imports.call(v))
+  end
+  failures << "#{path}: the vocabulary must import Mathlib" \
+    unless vocab_files.flat_map { |v| imports.call(v) }.any? { |n| n == 'Mathlib' || n.start_with?('Mathlib.') }
+  failures << "#{path}: Challenge.lean must import Mathlib or its own Vocabulary modules only" \
+    unless mathlib_or_vocab.call(imports.call(File.join(path, 'Challenge.lean')))
   lakefile = File.join(path, 'lakefile.toml')
   if File.file?(lakefile)
     defaults = File.read(lakefile)[/^defaultTargets\s*=\s*\[([^\]]*)\]/, 1].to_s

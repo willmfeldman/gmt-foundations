@@ -54,7 +54,7 @@ targets:
     lean_name: "GMTFoundations.rellich_trace_weak_compactness"
     lean_file: "GMTFoundations/Sobolev/RellichTrace.lean"
     statement_interface: "GMTFoundations.RellichTraceStatement"
-    challenge: "challenges/rellich-trace"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_rellich_trace"
     source: >-
       L. C. Evans and R. F. Gariepy, Measure Theory and Fine Properties of Functions, revised
@@ -71,7 +71,7 @@ targets:
     lean_name: "GMTFoundations.discrete_reifenberg"
     lean_file: "GMTFoundations/Reifenberg/Discrete.lean"
     statement_interface: "GMTFoundations.DiscreteReifenbergStatement"
-    challenge: "challenges/reifenberg"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_discrete_reifenberg"
     source: >-
       A. Naber and D. Valtorta, Rectifiable-Reifenberg and the regularity of stationary and
@@ -92,7 +92,7 @@ targets:
     lean_name: "GMTFoundations.rectifiable_reifenberg"
     lean_file: "GMTFoundations/Reifenberg/Rectifiable.lean"
     statement_interface: "GMTFoundations.RectifiableReifenbergStatement"
-    challenge: "challenges/reifenberg"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_rectifiable_reifenberg"
     source: >-
       Naber–Valtorta (Ann. of Math. 185, 2017), Theorem 3.3 (2) with Remark 3.2, in codimension
@@ -110,7 +110,7 @@ targets:
     lean_name: "GMTFoundations.exists_isGaussGreenPair_of_integral_divergence_le"
     lean_file: "GMTFoundations/Perimeter/GaussGreenPair/Basic.lean"
     statement_interface: "GMTFoundations.GaussGreenPairOfDivergenceBoundStatement"
-    challenge: "challenges/perimeter-structure"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_gauss_green_pair_of_divergence_bound"
     source: >-
       Evans–Gariepy (revised edition, 2015), Theorem 5.1 (structure theorem for BV_loc
@@ -127,7 +127,7 @@ targets:
     lean_name: "GMTFoundations.hasLocallyFinitePerimeter_of_local"
     lean_file: "GMTFoundations/Perimeter/Local.lean"
     statement_interface: "GMTFoundations.LocallyFinitePerimeterOfLocalStatement"
-    challenge: "challenges/perimeter-structure"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_gauss_green_pair_of_locally_finite_perimeter"
     source: >-
       Evans–Gariepy (revised edition, 2015), Theorem 5.1, for χ_E ∈ BV_loc(U).
@@ -142,7 +142,7 @@ targets:
     lean_name: "GMTFoundations.hasDensity_symmDiff_halfSpace"
     lean_file: "GMTFoundations/Perimeter/BlowUp.lean"
     statement_interface: "GMTFoundations.HalfSpaceBlowUpStatement"
-    challenge: "challenges/perimeter-structure"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_half_space_blow_up"
     source: >-
       Evans–Gariepy (revised edition, 2015), Theorem 5.13 (blow-up of the reduced boundary).
@@ -158,7 +158,7 @@ targets:
     lean_name: "GMTFoundations.HasLocallyFinitePerimeter.rectifiable_essentialBoundary"
     lean_file: "GMTFoundations/Perimeter/Structure.lean"
     statement_interface: "GMTFoundations.RectifiableEssentialBoundaryStatement"
-    challenge: "challenges/perimeter-structure"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_rectifiable_essential_boundary"
     source: >-
       Evans–Gariepy (revised edition, 2015), Theorem 5.15 (i) and Lemma 5.5.
@@ -174,7 +174,7 @@ targets:
     lean_name: "GMTFoundations.IsGaussGreenPair.eq_hausdorffN_restrict"
     lean_file: "GMTFoundations/Perimeter/Structure.lean"
     statement_interface: "GMTFoundations.GaussGreenMeasureEqHausdorffStatement"
-    challenge: "challenges/perimeter-structure"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_perimeter_measure_eq_hausdorff"
     source: >-
       Evans–Gariepy (revised edition, 2015), Theorem 5.15 (iii) with Lemma 5.5.
@@ -189,7 +189,7 @@ targets:
     lean_name: "GMTFoundations.ae_trivial_of_hausdorffN_essentialBoundary_inter_ball"
     lean_file: "GMTFoundations/Perimeter/Criterion.lean"
     statement_interface: "GMTFoundations.TrivialOfNullEssentialBoundaryStatement"
-    challenge: "challenges/perimeter-structure"
+    challenge: "challenges/main-results"
     challenge_theorem: "challenge_trivial_of_null_essential_boundary"
     source: >-
       Evans–Gariepy (revised edition, 2015), Theorem 5.23 (criterion for finite perimeter),
@@ -209,9 +209,10 @@ comparator:
   external_challenges:
     directory: "challenges"
     purpose: >-
-      Standalone comparator challenge workspaces. In each, Vocabulary.lean imports Mathlib only
-      and defines the trusted claims; Challenge.lean is self-contained (a generated copy of the
-      vocabulary, importing Mathlib only) and states them with `sorry`; Solution.lean imports
+      Standalone comparator challenge workspace. Its vocabulary modules (Vocabulary.lean,
+      Vocabulary/*.lean) import Mathlib only and define the trusted claims; Challenge.lean
+      imports the vocabulary (and otherwise only Mathlib) and states them with `sorry`;
+      Solution.lean imports
       Vocabulary and GMTFoundations and proves the same statements.
     release_workflow: ".github/workflows/release-comparator.yml"
     engine: "lake comparator"
@@ -222,28 +223,13 @@ comparator:
       - "Classical.choice"
       - "Quot.sound"
     entries:
-      - id: "rellich-trace"
+      - id: "main-results"
         classification: "release-theorem-comparator"
-        path: "challenges/rellich-trace"
+        path: "challenges/main-results"
         theorem_names:
           - "challenge_rellich_trace"
-        checks: >-
-          Rellich–Kondrachov compactness with compact trace, stated with Mathlib's gradient,
-          MemLp, Bochner integrals and the surface measure Measure.toSphere.
-      - id: "reifenberg"
-        classification: "release-theorem-comparator"
-        path: "challenges/reifenberg"
-        theorem_names:
           - "challenge_discrete_reifenberg"
           - "challenge_rectifiable_reifenberg"
-        checks: >-
-          The discrete and rectifiable Reifenberg theorems for hyperplanes, with the Jones
-          numbers, the normalized Hausdorff measure and countable rectifiability defined inline
-          from Mathlib.
-      - id: "perimeter-structure"
-        classification: "release-theorem-comparator"
-        path: "challenges/perimeter-structure"
-        theorem_names:
           - "challenge_gauss_green_pair_of_divergence_bound"
           - "challenge_gauss_green_pair_of_locally_finite_perimeter"
           - "challenge_half_space_blow_up"
@@ -251,11 +237,16 @@ comparator:
           - "challenge_perimeter_measure_eq_hausdorff"
           - "challenge_trivial_of_null_essential_boundary"
         checks: >-
-          The six structure theorems for sets of locally finite perimeter, with Gauss–Green
-          pairs, reduced and essential boundaries, densities and rectifiability defined inline
-          from Mathlib. Locally finite perimeter is the distributional bound (implied by the
-          BV_loc definition of Evans–Gariepy), not the existence of a Gauss–Green pair, so the
-          rectifiability challenge also exercises the structure theorem.
+          All nine headline theorems in one workspace, with every notion defined inline from
+          Mathlib. Rellich–Kondrachov compactness with compact trace is stated with Mathlib's
+          gradient, MemLp, Bochner integrals and the surface measure Measure.toSphere. The
+          discrete and rectifiable Reifenberg theorems for hyperplanes use the Jones numbers, the
+          normalized Hausdorff measure and countable rectifiability. The six structure theorems
+          for sets of locally finite perimeter use Gauss–Green pairs, reduced and essential
+          boundaries, densities and rectifiability. Locally finite perimeter is the
+          distributional bound (implied by the BV_loc definition of Evans–Gariepy), not the
+          existence of a Gauss–Green pair, so the rectifiability challenge also exercises the
+          structure theorem.
 
 ci:
   workflow: ".github/workflows/ci.yml"

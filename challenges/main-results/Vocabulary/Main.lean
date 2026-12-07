@@ -3,36 +3,12 @@ module
 public import Mathlib
 
 /-!
-# Trusted statements: structure theory of sets of locally finite perimeter
+# Trusted vocabulary: shared notions, Reifenberg and perimeter claims
 
-This file imports Mathlib only. It is the complete trusted surface of the `perimeter-structure`
-challenge: `Challenge.lean` and `Solution.lean` both state the six claims below.
-
-Source: L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
-edition, CRC Press, 2015, cited `[EG]` (theorem numbers of the revised edition).
-
-## Vocabulary
-
-All notions are defined below from Mathlib's measure theory and calculus. The ambient space is
-`ℝⁿ = EuclideanSpace ℝ (Fin n)` with Lebesgue measure `volume`, and every claim assumes `n ≥ 2`.
-
-* `hausdorffN n d = (ω_d / 2^d) μH[d]`: the `d`-dimensional Hausdorff measure with the
-  normalization of [EG, §2.1].
-* `divergence ξ x = tr Dξ(x)`, and `IsSmoothTestField Ω ξ`: `ξ ∈ C^∞_c(Ω; ℝⁿ)`.
-* `HasLocallyFinitePerimeter U E`: near each point of the open set `U`, the distributional
-  perimeter of `E` is bounded: `|∫_E div φ| ≤ C sup|φ|` for `φ ∈ C^∞_c(B_r(x); ℝⁿ)`. This is
-  implied by the definition of [EG, Definition 5.2] (`χ_E ∈ BV_loc(U)`).
-* `IsGaussGreenPair U E μ ν`: `μ` is a Radon measure on `U` and `ν` a `μ`-measurable unit vector
-  field with `∫_E div φ = ∫ ⟪φ, ν⟫ dμ` for all `φ ∈ C^∞_c(U; ℝⁿ)`. For `E` of locally finite
-  perimeter these are `μ = ‖∂E‖` and `ν = ν_E` of [EG, Theorem 5.1] (applied to `χ_E`, with
-  `ν_E = −σ`), and the pair is unique.
-* `reducedBoundary U E`: the reduced boundary `∂*E ∩ U` of [EG, Definition 5.4], with open
-  instead of closed balls.
-* `HasDensity E x d` and `essentialBoundary E`: the Lebesgue density of `E` at `x` is `d`, and the
-  measure-theoretic boundary `∂_*E` of [EG, Definition 5.7] (points where neither `E` nor its
-  complement has density `0`).
-* `IsCountablyRectifiable n k S`: up to an `ℋ^k`-null set, `S` is covered by countably many
-  Lipschitz images of `ℝ^k`.
+The Euclidean space `ℝⁿ`, the normalized Hausdorff measure, the divergence, smooth compactly
+supported test fields and countable rectifiability, and the claims for the Reifenberg theorems
+and the structure theory of sets of locally finite perimeter. See `Vocabulary.lean` for the
+complete trusted surface.
 -/
 
 @[expose] public section
@@ -63,10 +39,61 @@ def divergence {n : ℕ} (ξ : Rn n → Rn n) (x : Rn n) : ℝ :=
 def IsSmoothTestField {n : ℕ} (Ω : Set (Rn n)) (ξ : Rn n → Rn n) : Prop :=
   ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ξ ∧ HasCompactSupport ξ ∧ tsupport ξ ⊆ Ω
 
-/-- `S ⊆ ℝⁿ` is countably `ℋ^k`-rectifiable. -/
+/-- `S ⊆ ℝⁿ` is countably `ℋ^k`-rectifiable: up to an `ℋ^k`-null set, `S` is contained in a
+countable union of Lipschitz images of `ℝ^k`. -/
 def IsCountablyRectifiable (n k : ℕ) (S : Set (Rn n)) : Prop :=
   ∃ f : ℕ → Rn k → Rn n, (∀ i, ∃ C, LipschitzWith C (f i)) ∧
     hausdorffN n k (S \ ⋃ i, range (f i)) = 0
+
+/-! ### Reifenberg theorems for hyperplanes -/
+
+/-- The squared Jones number with respect to affine hyperplanes,
+`β²_μ(x, r) = inf_{p, ‖ν‖ = 1} r^{-(n-1)} ∫_{B_r(x)} ⟪y − p, ν⟫² / r² dμ(y)`. -/
+def jonesBetaSq {n : ℕ} (μ : Measure (Rn n)) (x : Rn n) (r : ℝ) : ℝ≥0∞ :=
+  ⨅ (p : Rn n) (ν : Rn n) (_ : ‖ν‖ = 1),
+    (∫⁻ y in ball x r, ENNReal.ofReal (⟪y - p, ν⟫ ^ 2 / r ^ 2) ∂μ) / ENNReal.ofReal (r ^ (n - 1))
+
+open scoped Classical in
+/-- Discrete Reifenberg theorem for hyperplanes ([NV, Theorem 3.4], `k = n − 1`, `ε_n = 0`).
+
+For `n ≥ 2` there are `δ > 0` and `D` such that: if `{B_{r_j}(x_j)}_{j ∈ J}` is a finite
+collection of pairwise disjoint balls contained in `B₂`, `μ = Σ_j ω_{n-1} r_j^{n-1} δ_{x_j}`, and
+`∫_{B_s(y)} ∫_0^s β²_μ(z, t) dt/t dμ(z) < δ² s^{n-1}` for every ball `B_s(y) ⊆ B₂`, then
+`Σ_{x_j ∈ B₁} r_j^{n-1} < D`. -/
+def DiscreteReifenbergClaim (n : ℕ) : Prop :=
+  2 ≤ n →
+    ∃ δ : ℝ, 0 < δ ∧ ∃ D : ℝ, ∀ {ι : Type} (J : Finset ι) (x : ι → Rn n) (r : ι → ℝ),
+      (∀ j ∈ J, 0 < r j) → (∀ j ∈ J, ball (x j) (r j) ⊆ ball 0 2) →
+      (J : Set ι).Pairwise (fun i j => Disjoint (ball (x i) (r i)) (ball (x j) (r j))) →
+      (∀ (y : Rn n) (s : ℝ), 0 < s → ball y s ⊆ ball 0 2 →
+        ∫⁻ z in ball y s, (∫⁻ t in Ioo 0 s,
+            jonesBetaSq (∑ j ∈ J, ENNReal.ofReal (unitBallVolume (n - 1) * r j ^ (n - 1)) •
+              Measure.dirac (x j)) z t / ENNReal.ofReal t)
+          ∂(∑ j ∈ J, ENNReal.ofReal (unitBallVolume (n - 1) * r j ^ (n - 1)) •
+              Measure.dirac (x j)) <
+          ENNReal.ofReal (δ ^ 2 * s ^ (n - 1))) →
+      ∑ j ∈ J with x j ∈ ball 0 1, r j ^ (n - 1) < D
+
+/-- Rectifiable-Reifenberg theorem for hyperplanes, rectifiability part ([NV, Theorem 3.3 (2)],
+`k = n − 1`, `ε_n = 0`), under an upper density bound.
+
+For `n ≥ 2` and every `C` there is `δ > 0` such that: if `S ⊆ B₂` is Borel with
+`ℋ^{n-1}(S) < ∞`, `ℋ^{n-1}(S ∩ B_r(x)) ≤ C r^{n-1}` for every ball, and
+`∫_{S ∩ B_s(y)} ∫_0^s β²_{ℋ^{n-1}⌊S}(z, t) dt/t dℋ^{n-1}(z) < δ² s^{n-1}` for every ball
+`B_s(y) ⊆ B₂`, then `S ∩ B₁` is countably `ℋ^{n-1}`-rectifiable. -/
+def RectifiableReifenbergClaim (n : ℕ) : Prop :=
+  2 ≤ n → ∀ C : ℝ,
+    ∃ δ : ℝ, 0 < δ ∧ ∀ S : Set (Rn n), MeasurableSet S → S ⊆ ball 0 2 →
+      hausdorffN n (n - 1) S < ∞ →
+      (∀ (x : Rn n) (r : ℝ), 0 < r →
+        hausdorffN n (n - 1) (S ∩ ball x r) ≤ ENNReal.ofReal (C * r ^ (n - 1))) →
+      (∀ (y : Rn n) (s : ℝ), 0 < s → ball y s ⊆ ball 0 2 →
+        ∫⁻ z in S ∩ ball y s, (∫⁻ t in Ioo 0 s,
+            jonesBetaSq ((hausdorffN n (n - 1)).restrict S) z t / ENNReal.ofReal t)
+          ∂hausdorffN n (n - 1) < ENNReal.ofReal (δ ^ 2 * s ^ (n - 1))) →
+      IsCountablyRectifiable n (n - 1) (S ∩ ball 0 1)
+
+/-! ### Structure theory of sets of locally finite perimeter -/
 
 /-- `E` has locally finite perimeter in the open set `U`: each point of `U` has a ball
 `B_r(x) ⊆ U` on which `|∫_E div φ| ≤ C sup|φ|` for all `φ ∈ C^∞_c(B_r(x); ℝⁿ)`. -/
