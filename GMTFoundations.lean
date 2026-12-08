@@ -10,9 +10,11 @@ public import GMTFoundations.Defs.Calculus
 public import GMTFoundations.Defs.GMT
 public import GMTFoundations.Defs.Sobolev
 public import GMTFoundations.Defs.BV
+public import GMTFoundations.Defs.FreeDiscontinuity
 public import GMTFoundations.Statements.Sobolev
 public import GMTFoundations.Statements.Reifenberg
 public import GMTFoundations.Statements.Perimeter
+public import GMTFoundations.Statements.FreeDiscontinuity
 public import GMTFoundations.Common.Divergence
 public import GMTFoundations.Common.Hyperplane
 public import GMTFoundations.Sobolev.L2Inner
@@ -51,6 +53,8 @@ public import GMTFoundations.GMT.Density
 public import GMTFoundations.BV.TotalVariation
 public import GMTFoundations.BV.Compactness
 public import GMTFoundations.BV.Coarea
+public import GMTFoundations.BV.CoareaGeneral
+public import GMTFoundations.BV.GoodLevels
 public import GMTFoundations.BV.CountableTests
 public import GMTFoundations.DeGiorgi.DeGiorgiSeq
 public import GMTFoundations.DeGiorgi.Iteration
@@ -109,6 +113,54 @@ public import GMTFoundations.Reifenberg.Squash
 public import GMTFoundations.Reifenberg.GraphArea
 public import GMTFoundations.Reifenberg.Regraph
 public import GMTFoundations.Reifenberg.Engine
+public import GMTFoundations.Perimeter.SetOps
+public import GMTFoundations.Perimeter.SetOpsSubmodular
+public import GMTFoundations.Perimeter.SetOpsPerimeter
+public import GMTFoundations.Perimeter.Partition
+public import GMTFoundations.GMT.Localization
+public import GMTFoundations.Measure.UltrafilterLimit
+public import GMTFoundations.Measure.ConcentrationCompactness.Construction
+public import GMTFoundations.Measure.ConcentrationCompactness
+public import GMTFoundations.Measure.WeakCompactSupport
+public import GMTFoundations.Measure.CountableSup
+public import GMTFoundations.Measure.InMeasure
+public import GMTFoundations.Sobolev.WeakLpBasic
+public import GMTFoundations.Sobolev.WeakLpCompact
+public import GMTFoundations.Sobolev.WeakLp
+public import GMTFoundations.FreeDiscontinuity.Clamp
+public import GMTFoundations.FreeDiscontinuity.DensityCalculus
+public import GMTFoundations.FreeDiscontinuity.ApproxLimit
+public import GMTFoundations.FreeDiscontinuity.ApproxLimitCalculus
+public import GMTFoundations.FreeDiscontinuity.ApproxGrad
+public import GMTFoundations.FreeDiscontinuity.Gluing
+public import GMTFoundations.FreeDiscontinuity.JumpStructure
+public import GMTFoundations.FreeDiscontinuity.Bands
+public import GMTFoundations.Defs.BVMeasure
+public import GMTFoundations.BV.OuterRegular
+public import GMTFoundations.BV.Pair
+public import GMTFoundations.BV.PairVariation
+public import GMTFoundations.BV.MeasureCompare
+public import GMTFoundations.BV.PoincareBall
+public import GMTFoundations.BV.LebesgueDecomposition
+public import GMTFoundations.BV.CoareaMeasure
+public import GMTFoundations.FreeDiscontinuity.DiffuseNull
+public import GMTFoundations.FreeDiscontinuity.GSBV
+public import GMTFoundations.FreeDiscontinuity.ClosureTools
+public import GMTFoundations.FreeDiscontinuity.Closure
+public import GMTFoundations.FreeDiscontinuity.Coarea
+public import GMTFoundations.FreeDiscontinuity.Zigzag
+public import GMTFoundations.BV.ApproxDiff
+public import GMTFoundations.FreeDiscontinuity.JumpPart
+public import GMTFoundations.FreeDiscontinuity.SBVStructure
+public import GMTFoundations.FreeDiscontinuity.SBVCalculus
+public import GMTFoundations.FreeDiscontinuity.SBVGluing
+public import GMTFoundations.FreeDiscontinuity.Closure.Prelim
+public import GMTFoundations.FreeDiscontinuity.Closure.KeyEstimate
+public import GMTFoundations.FreeDiscontinuity.Closure.Ambrosio
+public import GMTFoundations.FreeDiscontinuity.Closure.Compactness
+public import GMTFoundations.FreeDiscontinuity.SobolevFine
+public import GMTFoundations.FreeDiscontinuity.SobolevShift
+public import GMTFoundations.FreeDiscontinuity.Unconditional
 
 /-!
 # GMTFoundations
@@ -140,6 +192,20 @@ The nine headline theorems, each stated as `theorem foo : FooStatement n` with t
   a.e. empty or a.e. all of the ball `B` (null case of Federer's criterion, Evans–Gariepy Thm 5.23)
   (`Perimeter/Criterion`).
 
+The five free-discontinuity theorems, stated the same way in `Statements/FreeDiscontinuity`, are:
+
+* `sbvCompactness`: Ambrosio's compactness and closure theorem in `SBV` with an `L^∞` bound
+  (Ambrosio–Fusco–Pallara Thms 4.7, 4.8) (`FreeDiscontinuity/Closure/Compactness`);
+* `sbvDiffuseCoarea`: the coarea inequality for the diffuse part of an `SBV` function
+  (Ambrosio–Fusco–Pallara Thm 3.40 with Thm 3.83) (`FreeDiscontinuity/SBVStructure`);
+* `sbvGluing`: gluing bounded `SBV` functions along a finite Caccioppoli partition
+  (Ambrosio–Fusco–Pallara Thm 3.84) (`FreeDiscontinuity/SBVGluing`);
+* `sbvLipschitzComp`: Lipschitz images of `SBV` functions are `SBV` (Ambrosio–Fusco–Pallara
+  Thms 3.96, 3.99) (`FreeDiscontinuity/SBVCalculus`);
+* `gsbvSobolevShift`: subtracting a `W^{1,p}` function preserves `GSBV^p`, the jump set up to
+  `ℋ^{n-1}`-null sets, and the approximate gradient up to the weak gradient
+  (Dal Maso–Francfort–Toader) (`FreeDiscontinuity/SobolevShift`).
+
 References:
 * L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, rev. ed.,
   CRC Press, 2015.
@@ -147,4 +213,8 @@ References:
   harmonic maps*, Ann. of Math. 185 (2017), 131–227; arXiv:1504.02043.
 * M. Miśkiewicz, *Discrete Reifenberg-type theorem*, Ann. Acad. Sci. Fenn. Math. 43 (2018);
   arXiv:1612.02461.
+* L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
+  Problems*, Oxford University Press, 2000.
+* G. Dal Maso, G. A. Francfort, R. Toader, *Quasistatic crack growth in nonlinear elasticity*,
+  Arch. Ration. Mech. Anal. 176 (2005), 165–225.
 -/

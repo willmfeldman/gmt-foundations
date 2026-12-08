@@ -87,3 +87,25 @@ theorem challenge_trivial_of_null_essential_boundary (n : ℕ) :
     TrivialOfNullEssentialBoundaryClaim n := by
   intro hn E hE c r h
   exact GMTFoundations.ae_trivial_of_hausdorffN_essentialBoundary_inter_ball hn hE h
+
+/-! The SBV/GSBV vocabulary of `Vocabulary/FreeDiscontinuity.lean` is definitionally the library's
+(`GMTFoundations/Defs/FreeDiscontinuity.lean`): the five claims below are the library theorems,
+except that the gluing claim takes locally finite perimeter in the distributional form of
+`Vocabulary/Main.lean`, converted by `GMTFoundations.hasLocallyFinitePerimeter_of_local`. -/
+
+theorem challenge_sbv_compactness (n : ℕ) (p : ℝ) : SBVCompactnessClaim n p :=
+  fun hn hp => GMTFoundations.sbvCompactness hn hp
+
+theorem challenge_sbv_diffuse_coarea (n : ℕ) : SBVDiffuseCoareaClaim n :=
+  fun hn => GMTFoundations.sbvDiffuseCoarea hn
+
+theorem challenge_sbv_gluing (n : ℕ) : SBVGluingClaim n := by
+  intro hn U hU m v E M hv hM hE hdisj hcover hper
+  exact GMTFoundations.sbvGluing hn hU v E M hv hM hE hdisj hcover
+    fun i => GMTFoundations.hasLocallyFinitePerimeter_of_local hn hU (hE i) (hper i)
+
+theorem challenge_sbv_lipschitz_comp (n : ℕ) : SBVLipschitzCompClaim n :=
+  fun hn => GMTFoundations.sbvLipschitzComp hn
+
+theorem challenge_gsbv_sobolev_shift (n : ℕ) (p : ℝ) : GSBVSobolevShiftClaim n p :=
+  fun hn hp => GMTFoundations.gsbvSobolevShift hn hp

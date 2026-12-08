@@ -2,20 +2,25 @@ module
 
 public import Vocabulary.Main
 public import Vocabulary.Rellich
+public import Vocabulary.FreeDiscontinuity
 
 /-!
-# Trusted statements: the nine headline theorems of GMTFoundations
+# Trusted statements: the fourteen headline theorems of GMTFoundations
 
 The modules `Vocabulary.*` import Mathlib only. With this re-export file they are the complete
 trusted surface of the `main-results` challenge: `Challenge.lean` and `Solution.lean` both state
-the nine claims below.
+the fourteen claims below.
 
 Sources: L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
 edition, CRC Press, 2015, cited `[EG]` (theorem numbers of the revised edition); A. Naber and
 D. Valtorta, *Rectifiable-Reifenberg and the regularity of stationary and minimizing harmonic
 maps*, Ann. of Math. (2) 185 (2017), 131–227 (arXiv:1504.02043), cited `[NV]`; and
 M. Miśkiewicz, *Discrete Reifenberg-type theorem*, Ann. Acad. Sci. Fenn. Math. 43 (2018)
-(arXiv:1612.02461).
+(arXiv:1612.02461); L. Ambrosio, N. Fusco and D. Pallara, *Functions of Bounded Variation and
+Free Discontinuity Problems*, Oxford University Press, 2000, cited `[AFP]`; H. Federer,
+*Geometric Measure Theory*, Springer, 1969; and G. Dal Maso, G. A. Francfort and R. Toader,
+Quasistatic crack growth in nonlinear elasticity, Arch. Ration. Mech. Anal. 176 (2005), 165–225,
+cited `[DMFT]`.
 
 ## Claims
 
@@ -35,6 +40,13 @@ M. Miśkiewicz, *Discrete Reifenberg-type theorem*, Ann. Acad. Sci. Fenn. Math. 
   `ℋ^{n-1}(S ∩ B_r(x)) ≤ C r^{n-1}`; the constant `δ` may depend on `C`.
 * Six claims on the structure theory of sets of locally finite perimeter ([EG, Chapter 5]); every
   one assumes `n ≥ 2`.
+* Five claims on SBV and GSBV functions (`Vocabulary/FreeDiscontinuity.lean`), all for `n ≥ 2`:
+  `SBVCompactnessClaim` (Ambrosio's compactness and closure theorem with an `L^∞` bound,
+  [AFP, Ch. 4]), `SBVDiffuseCoareaClaim` (coarea inequality for the diffuse part,
+  [AFP, Ch. 3]), `SBVGluingClaim` (gluing along a finite Caccioppoli partition,
+  [AFP, Ch. 3]), `SBVLipschitzCompClaim` (Lipschitz chain rule, [AFP, Ch. 3 and
+  3.99]) and `GSBVSobolevShiftClaim` (subtracting a `W^{1,p}` function preserves `GSBV^p`,
+  [DMFT]).
 
 ## Vocabulary
 
@@ -68,6 +80,22 @@ All notions are defined below from Mathlib's measure theory and calculus. The am
 * `HasDensity E x d` and `essentialBoundary E`: the Lebesgue density of `E` at `x` is `d`, and the
   measure-theoretic boundary `∂_*E` of [EG, Definition 5.7] (points where neither `E` nor its
   complement has density `0`).
+* `apLimsup u x`, `apLiminf u x`: the approximate upper and lower limits `u^∨(x)`, `u^∧(x)` in
+  `[-∞, ∞]` (Federer 2.9.12), and `jumpSet u = S_u = {u^∧ < u^∨}`, the approximate
+  discontinuity set.
+* `HasApproxGrad u x g`, `apGrad u x`: approximate differentiability in density form, and the
+  approximate gradient `∇u(x)` (`0` where `u` is not approximately differentiable).
+* `totalVariation V v = |Dv|(V)`, by duality with `C¹_c(V; ℝⁿ)` fields bounded by `1`;
+  `outerVariation U v B`: `|Dv|(B)` for arbitrary `B ⊆ U`, by outer regularity.
+* `MemBV`, `IsSBV`, `IsSBVLoc`: `BV(U)`; `SBV(U)`, as `BV(U)` with `|Dv|⌊(U \ S_v)` absolutely
+  continuous with respect to Lebesgue measure (no Cantor part, [AFP, Ch. 4]); and
+  `SBV_loc(U)`, as `SBV(V)` for every open `V` with compact closure in `U`.
+* `truncate k u = max (-k) (min u k)`; `IsGSBV U u`: `u` is a.e.-measurable and every truncation
+  `T_k u`, `k ∈ ℕ`, is in `SBV_loc(U)`; `IsGSBVp U p u`: moreover `∫_U |∇u|ᵖ < ∞` and
+  `ℋ^{n-1}(S_u ∩ U) < ∞`.
+* `HasWeakGradient U u G`, `MemW1p U p u G`: `G` is the weak gradient of `u` in `U` (tested with
+  `C^∞_c(U)` functions), and `u ∈ W^{1,p}(U)` with weak gradient `G`.
+* `TendstoWeakLp p U g g₀`: weak convergence in `Lᵖ(U; ℝⁿ)`, with uniformly bounded norms.
 -/
 
 @[expose] public section

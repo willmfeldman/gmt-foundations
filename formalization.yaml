@@ -41,11 +41,12 @@ automation:
       review_status: "human-supervised"
       notes: >-
         The Lean proofs were written by AI coding agents (Claude) under the author's mathematical
-        direction and review. The theorem statements and proof routes were reviewed by the author.
-        Correctness rests on Lean's kernel check, together with the comparator challenges in
-        challenges/.
+        direction and review. The theorem statements and proof routes were reviewed by the author,
+        except for the free-discontinuity theory added in version 0.6.0, which was written under
+        the author's direction and whose review by the author is still to come. Correctness rests
+        on Lean's kernel check, together with the comparator challenges in challenges/.
 
-# The nine headline theorems. Each is stated in the library as `theorem foo : FooStatement n`,
+# The fourteen headline theorems. Each is stated in the library as `theorem foo : FooStatement n`,
 # where `statement_interface` is a named Prop in GMTFoundations/Statements/.
 targets:
   - id: "rellich-trace"
@@ -198,12 +199,98 @@ targets:
       For n ≥ 2, if E ⊆ ℝⁿ is measurable and ℋ^{n-1}(∂_*E ∩ B_r(c)) = 0, then E ∩ B_r(c) or
       B_r(c) \ E is Lebesgue-null.
 
+  - id: "sbv-compactness"
+    title: "Ambrosio's SBV compactness and closure theorem with an L^∞ bound"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.sbvCompactness"
+    lean_file: "GMTFoundations/FreeDiscontinuity/Closure/Compactness.lean"
+    statement_interface: "GMTFoundations.SBVCompactnessStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_sbv_compactness"
+    source: >-
+      L. Ambrosio, N. Fusco and D. Pallara, Functions of Bounded Variation and Free Discontinuity
+      Problems, Oxford University Press, 2000 (AFP): Theorem 4.7 (closure of SBV) and
+      Theorem 4.8 (compactness of SBV), here with an L^∞ bound and localized to open subsets.
+    statement: >-
+      For n ≥ 2, 1 < p and U ⊆ ℝⁿ bounded and open: if v_k ∈ SBV_loc(U), |v_k| ≤ M a.e. on U,
+      ∫_U |∇v_k|^p ≤ C and ℋ^{n-1}(S_{v_k} ∩ U) ≤ C, then a subsequence converges in L¹(U) to
+      some v₀ ∈ SBV_loc(U), the approximate gradients ∇v_k converge weakly in L^p(U; ℝⁿ) (with
+      uniformly bounded norms) to ∇v₀, and ℋ^{n-1}(S_{v₀} ∩ A) ≤ liminf ℋ^{n-1}(S_{v_k} ∩ A)
+      along the subsequence for every open A ⊆ U. S_u is the approximate discontinuity set
+      {u^∧ < u^∨} and ∇u the approximate gradient.
+
+  - id: "sbv-diffuse-coarea"
+    title: "Coarea inequality for the diffuse part of an SBV function"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.sbvDiffuseCoarea"
+    lean_file: "GMTFoundations/FreeDiscontinuity/SBVStructure.lean"
+    statement_interface: "GMTFoundations.SBVDiffuseCoareaStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_sbv_diffuse_coarea"
+    source: >-
+      AFP (2000), Theorem 3.40 (coarea formula in BV) with Theorem 3.83 (the absolutely
+      continuous part of Dv is ∇v ℒⁿ) and Definition 4.1 (SBV).
+    statement: >-
+      For n ≥ 2, U ⊆ ℝⁿ open and v ∈ SBV_loc(U):
+      ∫_ℝ ℋ^{n-1}((U ∩ ∂_*{v > t}) \ S_v) dt ≤ ∫_U |∇v|, where ∂_* is the essential boundary,
+      S_v the approximate discontinuity set and ∇v the approximate gradient.
+
+  - id: "sbv-gluing"
+    title: "Gluing SBV functions along a finite Caccioppoli partition"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.sbvGluing"
+    lean_file: "GMTFoundations/FreeDiscontinuity/SBVGluing.lean"
+    statement_interface: "GMTFoundations.SBVGluingStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_sbv_gluing"
+    source: >-
+      AFP (2000), Theorem 3.84 and Definition 4.1.
+    statement: >-
+      For n ≥ 2 and U ⊆ ℝⁿ open: if v_0, …, v_{m-1} ∈ SBV_loc(U) are bounded by M a.e. on U and
+      E_0, …, E_{m-1} are measurable, pairwise disjoint, of locally finite perimeter in U and
+      cover U up to a Lebesgue-null set, then Σ_i v_i 1_{E_i} ∈ SBV_loc(U). In the challenge,
+      locally finite perimeter is the distributional bound |∫_E div φ| ≤ C sup|φ| near each
+      point of U.
+
+  - id: "sbv-lipschitz-comp"
+    title: "Lipschitz chain rule in SBV"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.sbvLipschitzComp"
+    lean_file: "GMTFoundations/FreeDiscontinuity/SBVCalculus.lean"
+    statement_interface: "GMTFoundations.SBVLipschitzCompStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_sbv_lipschitz_comp"
+    source: >-
+      AFP (2000), Theorems 3.96 and 3.99 (chain rule for Lipschitz functions) and
+      Definition 4.1.
+    statement: >-
+      For n ≥ 2, U ⊆ ℝⁿ open, v ∈ SBV_loc(U) and φ : ℝ → ℝ Lipschitz: φ ∘ v ∈ SBV_loc(U).
+
+  - id: "gsbv-sobolev-shift"
+    title: "Sobolev perturbations of GSBV^p functions"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.gsbvSobolevShift"
+    lean_file: "GMTFoundations/FreeDiscontinuity/SobolevShift.lean"
+    statement_interface: "GMTFoundations.GSBVSobolevShiftStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_gsbv_sobolev_shift"
+    source: >-
+      G. Dal Maso, G. A. Francfort and R. Toader, Quasistatic crack growth in nonlinear
+      elasticity, Arch. Ration. Mech. Anal. 176 (2005), 165–225 (GSBV^p is a vector space);
+      for W^{1,p} and weak gradients, Evans–Gariepy (revised edition, 2015), §4.1.
+    statement: >-
+      For n ≥ 2, 1 < p, U ⊆ ℝⁿ open, u ∈ GSBV^p(U) and h ∈ W^{1,p}(U) with weak gradient G:
+      u − h ∈ GSBV^p(U), the jump sets of u − h and u agree in U up to an ℋ^{n-1}-null set, and
+      ∇(u − h) = ∇u − G a.e. in U. GSBV is defined by truncation: u is a.e. measurable and
+      every truncation max(−k, min(u, k)), k ∈ ℕ, is in SBV_loc(U).
+
+
 comparator:
   smoke_test:
     lean_file: "GMTFoundations/Comparator.lean"
     lake_target: "GMTFoundationsComparator"
     purpose: >-
-      API-regression smoke tests: the root import exposes the nine headline theorems, each
+      API-regression smoke tests: the root import exposes the fourteen headline theorems, each
       discharging its named statement interface. It imports the library, so it certifies
       nothing on its own and is not a substitute for the external comparator challenges.
   external_challenges:
@@ -236,9 +323,14 @@ comparator:
           - "challenge_rectifiable_essential_boundary"
           - "challenge_perimeter_measure_eq_hausdorff"
           - "challenge_trivial_of_null_essential_boundary"
+          - "challenge_sbv_compactness"
+          - "challenge_sbv_diffuse_coarea"
+          - "challenge_sbv_gluing"
+          - "challenge_sbv_lipschitz_comp"
+          - "challenge_gsbv_sobolev_shift"
         checks: >-
-          All nine headline theorems in one workspace, with every notion defined inline from
-          Mathlib. Rellich–Kondrachov compactness with compact trace is stated with Mathlib's
+          All fourteen headline theorems in one workspace, with every notion defined from
+          Mathlib in the vocabulary modules. Rellich–Kondrachov compactness with compact trace is stated with Mathlib's
           gradient, MemLp, Bochner integrals and the surface measure Measure.toSphere. The
           discrete and rectifiable Reifenberg theorems for hyperplanes use the Jones numbers, the
           normalized Hausdorff measure and countable rectifiability. The six structure theorems
@@ -246,13 +338,19 @@ comparator:
           boundaries, densities and rectifiability. Locally finite perimeter is the
           distributional bound (implied by the BV_loc definition of Evans–Gariepy), not the
           existence of a Gauss–Green pair, so the rectifiability challenge also exercises the
-          structure theorem.
+          structure theorem. The five SBV/GSBV theorems use approximate upper and lower limits,
+          the approximate discontinuity set S_u, approximate gradients, the total variation by
+          duality with C¹_c fields, BV, SBV (|Dv| restricted to the complement of S_v is
+          absolutely continuous with respect to Lebesgue measure), SBV_loc, GSBV by truncation,
+          GSBV^p, W^{1,p} with a weak gradient, and weak L^p convergence; these definitions are
+          definitionally the library's, so those five challenges certify the statements in this
+          vocabulary, not equivalence with other textbook definitions of SBV and GSBV.
 
 ci:
   workflow: ".github/workflows/ci.yml"
   expected_check: >-
     lake build with warnings as errors, API smoke-test target, formalization.yaml validation,
-    Lean-name resolution, exact axiom check on the nine targets, proof-integrity scan, and
+    Lean-name resolution, exact axiom check on the fourteen targets, proof-integrity scan, and
     elaboration of every challenge workspace's Vocabulary, Challenge and Solution sources.
   release_workflow: ".github/workflows/release-comparator.yml"
   release_check: >-

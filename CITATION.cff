@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this Lean formalization, please cite it using this metadata."
-title: "GMT Foundations: sets of finite perimeter, Reifenberg theorems, and Sobolev compactness in Lean"
-version: "0.5.0"
-date-released: "2026-12-07"
+title: "GMT Foundations: sets of finite perimeter, Reifenberg theorems, Sobolev compactness, and SBV functions in Lean"
+version: "0.6.0"
+date-released: "2026-12-08"
 license: "Apache-2.0"
 repository-code: "https://github.com/willmfeldman/gmt-foundations"
 authors:
@@ -13,7 +13,10 @@ abstract: >-
   locally finite perimeter (Gauss–Green measures, De Giorgi blow-up, rectifiability of the
   essential boundary, the perimeter measure as Hausdorff measure, and the null case of
   Federer's criterion), the discrete and rectifiable Reifenberg theorems of Naber and
-  Valtorta for hyperplanes, and Rellich–Kondrachov compactness with compact boundary trace.
+  Valtorta for hyperplanes, Rellich–Kondrachov compactness with compact boundary trace, and the
+  free-discontinuity theory of SBV and GSBV^p functions (Ambrosio's SBV compactness theorem, the
+  diffuse coarea formula, gluing along Caccioppoli partitions, the Lipschitz chain rule, and
+  Sobolev perturbations of GSBV^p functions).
 keywords:
   - Lean
   - Mathlib
@@ -22,6 +25,9 @@ keywords:
   - sets of finite perimeter
   - Reifenberg theorem
   - Sobolev spaces
+  - functions of bounded variation
+  - SBV functions
+  - free discontinuity problems
 references:
   - type: book
     authors:
@@ -62,3 +68,40 @@ references:
     identifiers:
       - type: url
         value: "https://arxiv.org/abs/1612.02461"
+  - type: book
+    authors:
+      - family-names: Ambrosio
+        given-names: Luigi
+      - family-names: Fusco
+        given-names: Nicola
+      - family-names: Pallara
+        given-names: Diego
+    title: "Functions of Bounded Variation and Free Discontinuity Problems"
+    collection-title: "Oxford Mathematical Monographs"
+    publisher:
+      name: "Oxford University Press"
+    year: 2000
+  - type: article
+    authors:
+      - family-names: Ambrosio
+        given-names: Luigi
+    title: "A compactness theorem for a new class of functions of bounded variation"
+    journal: "Bollettino dell'Unione Matematica Italiana"
+    volume: "3-B"
+    start: 857
+    end: 881
+    year: 1989
+  - type: article
+    authors:
+      - family-names: Dal Maso
+        given-names: Gianni
+      - family-names: Francfort
+        given-names: Gilles A.
+      - family-names: Toader
+        given-names: Rodica
+    title: "Quasistatic crack growth in nonlinear elasticity"
+    journal: "Archive for Rational Mechanics and Analysis"
+    volume: "176"
+    start: 165
+    end: 225
+    year: 2005

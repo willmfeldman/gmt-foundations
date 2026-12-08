@@ -1,6 +1,6 @@
 # Comparator challenges
 
-This directory contains one standalone comparator workspace, `main-results`, for the nine
+This directory contains one standalone comparator workspace, `main-results`, for the fourteen
 headline theorems of
 `GMTFoundations`, checked by `lake comparator`, which ships with the Lean toolchain. Comparator
 checks that a solution
@@ -9,13 +9,14 @@ axioms.
 
 The workspace has:
 
-- `Vocabulary/Main.lean` and `Vocabulary/Rellich.lean`: the trusted mathematical claims,
-  importing Mathlib only (and `Rellich` importing `Main`). Every notion the claims use
-  (normalized Hausdorff measure, divergence, test fields, Gauss–Green pairs, reduced and
-  essential boundaries, Jones numbers, rectifiability, ...) is defined in these files from
-  Mathlib, so a reader can check the meaning of each claim without reading the library.
-  `Vocabulary.lean` re-exports both;
-- `Challenge.lean`: the trusted wrapper. It imports the two vocabulary modules (Mathlib-only)
+- `Vocabulary/Main.lean`, `Vocabulary/Rellich.lean` and `Vocabulary/FreeDiscontinuity.lean`:
+  the trusted mathematical claims, importing Mathlib only (and `Rellich` and `FreeDiscontinuity`
+  importing `Main`). Every notion the claims use (normalized Hausdorff measure, divergence, test
+  fields, Gauss–Green pairs, reduced and essential boundaries, Jones numbers, rectifiability,
+  approximate limits and gradients, jump sets, total variation, SBV and GSBV functions, ...) is
+  defined in these files from Mathlib, so a reader can check the meaning of each claim without
+  reading the library. `Vocabulary.lean` re-exports all three;
+- `Challenge.lean`: the trusted wrapper. It imports the three vocabulary modules (Mathlib-only)
   and states each claim with `sorry`;
 - `Solution.lean`: the untrusted proof, importing `Vocabulary` and `GMTFoundations` and proving
   the same theorems from the library;
@@ -27,11 +28,13 @@ The workspace has:
 The trusted files are `Vocabulary.lean`, `Vocabulary/*.lean`, `Challenge.lean`, `config.json`
 and `lakefile.toml`. `Solution.lean` is not trusted. All files are Lean modules.
 
-The vocabulary is split into two modules rather than copied into `Challenge.lean`. Lean names
+The vocabulary is split into modules rather than copied into `Challenge.lean`. Lean names
 the auxiliary proofs inside a definition per module, so one concatenated file would give the
 Rellich claim different auxiliary proofs from the other claims than it had in its own module,
-and the compared values would change. With the split, every compared declaration is identical
-to release 0.4.0. `python3 scripts/challenge-prep.py check` (run in CI) checks that
+and the compared values would change. With the split, every compared declaration of the first
+nine claims is identical to release 0.4.0. The five SBV/GSBV claims, added in release 0.6.0,
+live in their own module `Vocabulary/FreeDiscontinuity.lean`, so `Main` and `Rellich` are
+unchanged. `python3 scripts/challenge-prep.py check` (run in CI) checks that
 `Challenge.lean` imports only Mathlib and these vocabulary modules, and that the vocabulary is
 Mathlib-only. Comparator is still the authority on statement equality.
 
@@ -40,12 +43,14 @@ Mathlib-only. Comparator is still the authority on statement equality.
 | Rellich–Kondrachov with compact trace | `challenge_rellich_trace` | `GMTFoundations.rellich_trace_weak_compactness` |
 | Reifenberg theorems | `challenge_discrete_reifenberg`, `challenge_rectifiable_reifenberg` | `GMTFoundations.discrete_reifenberg`, `GMTFoundations.rectifiable_reifenberg` |
 | Sets of locally finite perimeter | `challenge_gauss_green_pair_of_divergence_bound`, `challenge_gauss_green_pair_of_locally_finite_perimeter`, `challenge_half_space_blow_up`, `challenge_rectifiable_essential_boundary`, `challenge_perimeter_measure_eq_hausdorff`, `challenge_trivial_of_null_essential_boundary` | `GMTFoundations.exists_isGaussGreenPair_of_integral_divergence_le`, `GMTFoundations.hasLocallyFinitePerimeter_of_local`, `GMTFoundations.hasDensity_symmDiff_halfSpace`, `GMTFoundations.HasLocallyFinitePerimeter.rectifiable_essentialBoundary`, `GMTFoundations.IsGaussGreenPair.eq_hausdorffN_restrict`, `GMTFoundations.ae_trivial_of_hausdorffN_essentialBoundary_inter_ball` |
+| SBV and GSBV functions | `challenge_sbv_compactness`, `challenge_sbv_diffuse_coarea`, `challenge_sbv_gluing`, `challenge_sbv_lipschitz_comp`, `challenge_gsbv_sobolev_shift` | `GMTFoundations.sbvCompactness`, `GMTFoundations.sbvDiffuseCoarea`, `GMTFoundations.sbvGluing`, `GMTFoundations.sbvLipschitzComp`, `GMTFoundations.gsbvSobolevShift` |
 
-All nine claims share one vocabulary, in which each notion (`ℝⁿ`, normalized Hausdorff measure,
-divergence, test fields, rectifiability, ...) is defined once. Until release 0.4.0 the theorems
-were split by subject across three workspaces (`rellich-trace`, `reifenberg`,
-`perimeter-structure`); they were merged in 0.5.0 with every claim unchanged.
-`formalization.yaml` lists the nine targets and their challenge theorems.
+All fourteen claims share one vocabulary, in which each notion (`ℝⁿ`, normalized Hausdorff
+measure, divergence, test fields, rectifiability, ...) is defined once. Until release 0.4.0 the
+theorems were split by subject across three workspaces (`rellich-trace`, `reifenberg`,
+`perimeter-structure`); they were merged in 0.5.0 with every claim unchanged. The five SBV/GSBV
+claims were added in 0.6.0. `formalization.yaml` lists the fourteen targets and their challenge
+theorems.
 
 ## What ordinary CI establishes
 
@@ -55,7 +60,7 @@ It does not check that the challenge and the solution state the same theorems: e
 equality and the permitted-axiom check are established only by the release comparator workflow.
 
 The in-library target `GMTFoundationsComparator` (`GMTFoundations/Comparator.lean`) is an API
-smoke test: it checks that the root import exposes the nine theorems. It imports the library, so
+smoke test: it checks that the root import exposes the fourteen theorems. It imports the library, so
 it is not a comparator challenge.
 
 ## Development path
@@ -118,12 +123,28 @@ advertises.
 
 **Trusted surface.** The vocabulary modules import Mathlib only, and `Challenge.lean` imports
 only Mathlib and the vocabulary (CI checks both). The claims are stated with Mathlib's integrals, `gradient`,
-`fderiv`, `MemLp`, Hausdorff measure, `Measure.toSphere` and `LipschitzWith`; the few derived
-notions are short definitions in the same file.
+`fderiv`, `MemLp`, `eLpNorm`, Hausdorff measure, `Measure.toSphere`, `EReal` and `LipschitzWith`;
+the derived notions are short definitions in the vocabulary modules.
 
 **No tautologies.** Each claim uses standard notions built from Mathlib, not a repackaging of an
 interface invented by the library. The solutions are short because the library states its
 theorems in the same vocabulary; the proofs are in the library.
+
+The SBV/GSBV vocabulary is definitionally the library's, and two of its definitions are
+characterizations rather than the textbook definitions of Ambrosio–Fusco–Pallara (*Functions of
+Bounded Variation and Free Discontinuity Problems*, Oxford University Press, 2000; AFP):
+
+- `IsSBV U v`: `v ∈ BV(U)` and `|Dv|` vanishes on every Lebesgue-null subset of `U \ S_v`, where
+  `|Dv|` is evaluated on arbitrary sets by outer regularity. This says that `|Dv|⌊(U \ S_v)` is
+  absolutely continuous, i.e. that the Cantor part of `Dv` vanishes (AFP Ch. 4). The
+  equivalence with the decomposition `Dv = D^a v + D^j v + D^c v` is not part of the challenge.
+- `IsGSBV U u`: `u` is a.e.-measurable and every truncation `max(−k, min(u, k))`, `k ∈ ℕ`, is in
+  `SBV_loc(U)`, instead of AFP Ch. 4 (`φ(u) ∈ SBV_loc(U)` for `φ ∈ C¹` with `φ'` of
+  compact support).
+
+The jump set is Federer's approximate discontinuity set `S_u = {u^∧ < u^∨}`, defined through
+approximate upper and lower limits, and `∇u` is the approximate gradient (in density form). The
+challenge certifies the five SBV/GSBV theorems for these definitions.
 
 **No packaged hypotheses.** Every hypothesis is a condition of the source theorem, written out in
 the file. In the perimeter claims, "locally finite perimeter" is the distributional bound
@@ -134,11 +155,14 @@ rectifiability claim also exercises the structure theorem. The claims about a Ga
 source statements do.
 
 **Degenerate parameters.** The dimension is constrained (`n ≥ 1` for the Rellich claim, `n ≥ 2`
-otherwise). The constants and objects in the conclusions (`δ > 0`, `D`, the subsequence, the
+otherwise), and the exponent of the SBV compactness and `GSBV^p` claims satisfies `1 < p`. The constants and objects in the conclusions (`δ > 0`, `D`, the subsequence, the
 limits, the pair `(μ, ν)`) are existentially quantified with the required properties, not left
 free. The Bochner integrals in the hypotheses and conclusions are of integrable functions
-(Lipschitz or compactly supported smooth data, `L²` functions, finite measures on balls), so no
-condition holds only because Lean assigns the value `0` to a non-integrable integral.
+(Lipschitz or compactly supported smooth data, `L²` functions, finite measures on balls; in the
+SBV/GSBV claims `L¹` functions against `C¹_c` fields, locally integrable functions against
+`C^∞_c` functions, and `Lᵖ` against `L^{p'}` maps), so no condition holds only because Lean assigns
+the value `0` to a non-integrable integral. The SBV/GSBV claims measure gradients and jump sets
+with lower Lebesgue integrals and `ℋ^{n-1}`, valued in `[0, ∞]`.
 
 **Variants stated honestly.** Where the formal statement differs from the textbook one, the
 difference is in the statement's docstring and in `formalization.yaml`:
@@ -150,10 +174,20 @@ difference is in the statement's docstring and in `formalization.yaml`:
   rectifiability only, under an added upper density bound, with `δ` depending on that bound.
 - The perimeter claims are stated for `n ≥ 2`, open sets `Ω ⊆ ℝⁿ` and open balls. The null case
   of Federer's criterion is localized to a ball.
+- The SBV/GSBV claims are stated for `n ≥ 2`, with Federer's `S_u` in place of the set `J_u` of
+  approximate jump points (for these functions the two differ by an `ℋ^{n-1}`-null set). The
+  compactness claim assumes an `L^∞` bound, gives the lower semicontinuity of `ℋ^{n-1}(S_u ∩ A)`
+  on every open `A ⊆ U`, and its weak `Lᵖ` convergence includes a uniform bound on the norms.
+  The diffuse coarea claim is the inequality
+  `∫_ℝ ℋ^{n-1}((U ∩ ∂_*{v > t}) \ S_v) dt ≤ ∫_U |∇v|` (equality holds). In the gluing claim the
+  functions are bounded and the partition is finite, with locally finite perimeter in the
+  distributional form of the perimeter claims.
 
-**Coverage.** All nine targets are covered, one challenge theorem each. The two Gauss–Green
+**Coverage.** All fourteen targets are covered, one challenge theorem each. The two Gauss–Green
 existence claims overlap; the global one adds the mass bound `μ(U) ≤ C`.
 
 **Not covered.** There are no model-case or non-vacuity challenges (for example a half-space or a
-ball as a set of locally finite perimeter, with its Gauss–Green pair). Such an instance would
-guard against a hypothesis that no interesting object satisfies.
+ball as a set of locally finite perimeter, with its Gauss–Green pair, or the indicator of a ball
+as an SBV function with nonempty jump set). Such an instance would guard against a hypothesis
+that no interesting object satisfies, or against a definition (such as `IsSBV`) that is true of
+too many functions.

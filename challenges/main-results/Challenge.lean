@@ -4,10 +4,13 @@ module
 -- across the Rellich and the other claims and change their values from release 0.4.0)
 public import Vocabulary.Main
 public import Vocabulary.Rellich
+public import Vocabulary.FreeDiscontinuity
 
 @[expose] public section
 
-/-! # Challenge: the nine headline theorems of GMTFoundations (vocabulary: `Vocabulary.lean`) -/
+/-! # Challenge: the fourteen headline theorems of GMTFoundations
+
+Vocabulary: `Vocabulary.lean`. -/
 
 theorem challenge_rellich_trace (n : ℕ) [NeZero n] : GMTChallenge.RellichTraceClaim n := by
   sorry
@@ -41,4 +44,19 @@ theorem challenge_perimeter_measure_eq_hausdorff (n : ℕ) :
 
 theorem challenge_trivial_of_null_essential_boundary (n : ℕ) :
     TrivialOfNullEssentialBoundaryClaim n := by
+  sorry
+
+theorem challenge_sbv_compactness (n : ℕ) (p : ℝ) : SBVCompactnessClaim n p := by
+  sorry
+
+theorem challenge_sbv_diffuse_coarea (n : ℕ) : SBVDiffuseCoareaClaim n := by
+  sorry
+
+theorem challenge_sbv_gluing (n : ℕ) : SBVGluingClaim n := by
+  sorry
+
+theorem challenge_sbv_lipschitz_comp (n : ℕ) : SBVLipschitzCompClaim n := by
+  sorry
+
+theorem challenge_gsbv_sobolev_shift (n : ℕ) (p : ℝ) : GSBVSobolevShiftClaim n p := by
   sorry

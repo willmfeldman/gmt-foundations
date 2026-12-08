@@ -12,12 +12,12 @@ public import GMTFoundations
 
 A small API-regression smoke test for the public import.
 
-This file restates the nine headline theorems of `GMTFoundations` through the public import only,
-and discharges each by `exact` from the library. It guards against an accidental rename, signature
-drift, or a `Statements/*` file dropping out of the import graph.
+This file restates the fourteen headline theorems of `GMTFoundations` through the public import
+only, and discharges each by `exact` from the library. It guards against an accidental rename,
+signature drift, or a `Statements/*` file dropping out of the import graph.
 
-The standalone comparator challenge workspaces in `challenges/` restate the same nine statements
-inline over `Mathlib` only, for an independent check; see `challenges/README.md` and
+The standalone comparator challenge workspace in `challenges/` restates the same fourteen
+statements over `Mathlib` only, for an independent check; see `challenges/README.md` and
 `formalization.yaml`.
 
 References:
@@ -27,6 +27,10 @@ References:
   harmonic maps*, Ann. of Math. 185 (2017), 131–227; arXiv:1504.02043 (NV).
 * M. Miśkiewicz, *Discrete Reifenberg-type theorem*, Ann. Acad. Sci. Fenn. Math. 43 (2018);
   arXiv:1612.02461.
+* L. Ambrosio, N. Fusco, D. Pallara, *Functions of Bounded Variation and Free Discontinuity
+  Problems*, Oxford University Press, 2000 (AFP).
+* G. Dal Maso, G. A. Francfort, R. Toader, Quasistatic crack growth in nonlinear elasticity,
+  Arch. Ration. Mech. Anal. 176 (2005), 165–225.
 -/
 
 @[expose] public noncomputable section
@@ -35,7 +39,7 @@ namespace GMTFoundations.Comparator
 
 open GMTFoundations
 
-variable {n : ℕ}
+variable {n : ℕ} {p : ℝ}
 
 /-- Challenge: Rellich–Kondrachov compactness with compact trace on the unit ball. -/
 theorem challenge_rellich_trace_weak_compactness [NeZero n] : RellichTraceStatement n :=
@@ -78,5 +82,26 @@ Federer's criterion, EG Thm 5.23). -/
 theorem challenge_ae_trivial_of_hausdorffN_essentialBoundary_inter_ball :
     TrivialOfNullEssentialBoundaryStatement n :=
   ae_trivial_of_hausdorffN_essentialBoundary_inter_ball
+
+/-- Challenge: Ambrosio's SBV compactness and closure theorem with an `L^∞` bound (AFP Ch. 4,
+4.8). -/
+theorem challenge_sbvCompactness : SBVCompactnessStatement n p :=
+  sbvCompactness
+
+/-- Challenge: coarea inequality for the diffuse part of an SBV function (AFP Ch. 3). -/
+theorem challenge_sbvDiffuseCoarea : SBVDiffuseCoareaStatement n :=
+  sbvDiffuseCoarea
+
+/-- Challenge: gluing SBV functions along a finite Caccioppoli partition (AFP Ch. 3). -/
+theorem challenge_sbvGluing : SBVGluingStatement n :=
+  sbvGluing
+
+/-- Challenge: Lipschitz chain rule in SBV (AFP Ch. 3). -/
+theorem challenge_sbvLipschitzComp : SBVLipschitzCompStatement n :=
+  sbvLipschitzComp
+
+/-- Challenge: subtracting a `W^{1,p}` function preserves `GSBV^p` (Dal Maso–Francfort–Toader). -/
+theorem challenge_gsbvSobolevShift : GSBVSobolevShiftStatement n p :=
+  gsbvSobolevShift
 
 end GMTFoundations.Comparator
