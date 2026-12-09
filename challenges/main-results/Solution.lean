@@ -4,7 +4,7 @@ public import Vocabulary
 public import GMTFoundations
 
 /-!
-# Solution: the nine headline theorems of GMTFoundations
+# Solution: the seventeen headline theorems of GMTFoundations
 
 The trusted vocabulary of `Vocabulary.lean` agrees with the library's. For the Rellich and
 Reifenberg claims it is definitionally the library's, so the claims are the library theorems
@@ -109,3 +109,34 @@ theorem challenge_sbv_lipschitz_comp (n : ℕ) : SBVLipschitzCompClaim n :=
 
 theorem challenge_gsbv_sobolev_shift (n : ℕ) (p : ℝ) : GSBVSobolevShiftClaim n p :=
   fun hn hp => GMTFoundations.gsbvSobolevShift hn hp
+
+/-! The `C²`-domain vocabulary of `Vocabulary/Domain.lean` agrees with the library's
+(`GMTFoundations/Defs/Domain.lean`): `unitNormal` is definitionally the library's, and
+`IsC2DefiningFunction` has the same fields (`isC2DefiningFunction_iff`). The two claims are the
+library theorems `GMTFoundations.c2DomainGaussGreen` and `GMTFoundations.c2DomainDivergence`. -/
+
+namespace GMTChallenge.Bridge
+
+variable {n : ℕ}
+
+theorem isC2DefiningFunction_iff {Ω : Set (Rn n)} {ρ : Rn n → ℝ} :
+    IsC2DefiningFunction Ω ρ ↔ GMTFoundations.IsC2DefiningFunction Ω ρ :=
+  ⟨fun h => ⟨h.1, h.2, h.3⟩, fun h => ⟨h.1, h.2, h.3⟩⟩
+
+end GMTChallenge.Bridge
+
+theorem challenge_c2_domain_gauss_green (n : ℕ) : C2DomainGaussGreenClaim n := by
+  intro hn Ω ρ hρ hb
+  obtain ⟨hfin, hp⟩ := GMTFoundations.c2DomainGaussGreen hn (isC2DefiningFunction_iff.1 hρ) hb
+  exact ⟨hfin, isGaussGreenPair_iff.2 hp⟩
+
+theorem challenge_c2_domain_divergence (n : ℕ) : C2DomainDivergenceClaim n := by
+  intro hn Ω ρ hρ hb F hFc hF hdiv
+  exact GMTFoundations.c2DomainDivergence hn (isC2DefiningFunction_iff.1 hρ) hb F hFc hF hdiv
+
+/-! The John-domain vocabulary of `Vocabulary/John.lean` (`IsJohnDomain`, `closedCube`) is
+definitionally the library's (`GMTFoundations/Defs/John.lean`), so the claim is the library
+theorem `GMTFoundations.hurriSyrjanen`. -/
+
+theorem challenge_hurri_syrjanen (n : ℕ) : HurriSyrjanenClaim n :=
+  GMTFoundations.hurriSyrjanen

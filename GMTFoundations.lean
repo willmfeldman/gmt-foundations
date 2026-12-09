@@ -11,10 +11,33 @@ public import GMTFoundations.Defs.GMT
 public import GMTFoundations.Defs.Sobolev
 public import GMTFoundations.Defs.BV
 public import GMTFoundations.Defs.FreeDiscontinuity
+public import GMTFoundations.Defs.Domain
+public import GMTFoundations.Defs.John
 public import GMTFoundations.Statements.Sobolev
 public import GMTFoundations.Statements.Reifenberg
 public import GMTFoundations.Statements.Perimeter
 public import GMTFoundations.Statements.FreeDiscontinuity
+public import GMTFoundations.Statements.Domain
+public import GMTFoundations.Statements.John
+public import GMTFoundations.Domain.Basic
+public import GMTFoundations.Domain.Smoothing
+public import GMTFoundations.Domain.WeakLimit
+public import GMTFoundations.Domain.EssentialBoundary
+public import GMTFoundations.Domain.GaussGreen
+public import GMTFoundations.Domain.Divergence
+public import GMTFoundations.Common.ChainList
+public import GMTFoundations.Harmonic.Dyadic
+public import GMTFoundations.Harmonic.Whitney
+public import GMTFoundations.Harmonic.Maximal
+public import GMTFoundations.Harmonic.Bojarski
+public import GMTFoundations.Sobolev.BallSobolevPoincare.Riesz
+public import GMTFoundations.Sobolev.BallSobolevPoincare.Potential
+public import GMTFoundations.Sobolev.BallSobolevPoincare
+public import GMTFoundations.Sobolev.John.Basic
+public import GMTFoundations.Sobolev.John.Chain
+public import GMTFoundations.Sobolev.John.Local
+public import GMTFoundations.Sobolev.John.BaseCube
+public import GMTFoundations.Sobolev.John.HurriSyrjanen
 public import GMTFoundations.Common.Divergence
 public import GMTFoundations.Common.Hyperplane
 public import GMTFoundations.Sobolev.L2Inner
@@ -206,6 +229,23 @@ The five free-discontinuity theorems, stated the same way in `Statements/FreeDis
   `ℋ^{n-1}`-null sets, and the approximate gradient up to the weak gradient
   (Dal Maso–Francfort–Toader) (`FreeDiscontinuity/SobolevShift`).
 
+The two theorems on bounded `C²` domains `Ω = {ρ < 0}`, stated in `Statements/Domain`, are:
+
+* `c2DomainGaussGreen`: `ℋ^{n-1}(∂Ω) < ∞` and `(ℋ^{n-1}⌊∂Ω, ∇ρ/|∇ρ|)` is a Gauss–Green pair of
+  `Ω` (Evans–Gariepy Thm 5.16 for a `C²` boundary) (`Domain/GaussGreen`);
+* `c2DomainDivergence`: `∫_Ω div F = ∫_{∂Ω} ⟨F, ∇ρ/|∇ρ|⟩ dℋ^{n-1}` for fields continuous on `Ω̄`
+  and `C¹` in `Ω` with integrable divergence (`Domain/Divergence`).
+
+The theorem on John domains, stated in `Statements/John`, is:
+
+* `hurriSyrjanen`: Hurri-Syrjänen's improved Poincaré inequality
+  `‖f − f_{Q₀}‖_{L^{2n/(n−1)}(Ω)} ≤ C (∫_Ω |∇f|² d)^{1/2}` on an open John domain `Ω`, with `Q₀`
+  a central cube and `d = dist(·, ℝⁿ \ Ω)` (`Sobolev/John/HurriSyrjanen`).
+
+`Harmonic/` (dyadic cubes, Whitney decomposition, Hardy–Littlewood maximal theorem, Bojarski's
+lemma), `Sobolev/BallSobolevPoincare` (Sobolev–Poincaré on a ball) and `Sobolev/John/` (John
+domains, Whitney chains, local estimates) are its supporting material.
+
 References:
 * L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, rev. ed.,
   CRC Press, 2015.
@@ -217,4 +257,6 @@ References:
   Problems*, Oxford University Press, 2000.
 * G. Dal Maso, G. A. Francfort, R. Toader, *Quasistatic crack growth in nonlinear elasticity*,
   Arch. Ration. Mech. Anal. 176 (2005), 165–225.
+* R. Hurri-Syrjänen, *An improved Poincaré inequality*, Proc. Amer. Math. Soc. 120 (1994),
+  213–222.
 -/

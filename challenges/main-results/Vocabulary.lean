@@ -3,13 +3,15 @@ module
 public import Vocabulary.Main
 public import Vocabulary.Rellich
 public import Vocabulary.FreeDiscontinuity
+public import Vocabulary.Domain
+public import Vocabulary.John
 
 /-!
-# Trusted statements: the fourteen headline theorems of GMTFoundations
+# Trusted statements: the seventeen headline theorems of GMTFoundations
 
 The modules `Vocabulary.*` import Mathlib only. With this re-export file they are the complete
 trusted surface of the `main-results` challenge: `Challenge.lean` and `Solution.lean` both state
-the fourteen claims below.
+the seventeen claims below.
 
 Sources: L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
 edition, CRC Press, 2015, cited `[EG]` (theorem numbers of the revised edition); A. Naber and
@@ -20,7 +22,8 @@ M. Miśkiewicz, *Discrete Reifenberg-type theorem*, Ann. Acad. Sci. Fenn. Math. 
 Free Discontinuity Problems*, Oxford University Press, 2000, cited `[AFP]`; H. Federer,
 *Geometric Measure Theory*, Springer, 1969; and G. Dal Maso, G. A. Francfort and R. Toader,
 Quasistatic crack growth in nonlinear elasticity, Arch. Ration. Mech. Anal. 176 (2005), 165–225,
-cited `[DMFT]`.
+cited `[DMFT]`; and R. Hurri-Syrjänen, An improved Poincaré inequality, Proc. Amer. Math.
+Soc. 120 (1994), 213–222, cited `[HS]`.
 
 ## Claims
 
@@ -47,6 +50,14 @@ cited `[DMFT]`.
   [AFP, Ch. 3]), `SBVLipschitzCompClaim` (Lipschitz chain rule, [AFP, Ch. 3 and
   3.99]) and `GSBVSobolevShiftClaim` (subtracting a `W^{1,p}` function preserves `GSBV^p`,
   [DMFT]).
+* Two claims on bounded `C²` domains `Ω = {ρ < 0}` (`Vocabulary/Domain.lean`), for `n ≥ 2`:
+  `C2DomainGaussGreenClaim` (`ℋ^{n-1}(∂Ω) < ∞`, and `(ℋ^{n-1}⌊∂Ω, ∇ρ/|∇ρ|)` is a Gauss–Green
+  pair of `Ω` in `ℝⁿ`) and `C2DomainDivergenceClaim` (`∫_Ω div F = ∫_{∂Ω} ⟪F, ∇ρ/|∇ρ|⟫ dℋ^{n-1}`
+  for fields `F` continuous on `Ω̄` and `C¹` in `Ω` with `div F ∈ L¹(Ω)`), [EG, Theorem 5.16]
+  for a `C²` boundary.
+* `HurriSyrjanenClaim n` (`Vocabulary/John.lean`), for `n ≥ 2`: Hurri-Syrjänen's improved
+  Poincaré inequality [HS] with `p = 2` and weight `d^{1/2}`, `d = dist(·, ℝⁿ \ Ω)`, on open John
+  domains, with the mean taken over a central cube `Q₀` comparable to its distance to `∂Ω`.
 
 ## Vocabulary
 
@@ -96,6 +107,10 @@ All notions are defined below from Mathlib's measure theory and calculus. The am
 * `HasWeakGradient U u G`, `MemW1p U p u G`: `G` is the weak gradient of `u` in `U` (tested with
   `C^∞_c(U)` functions), and `u ∈ W^{1,p}(U)` with weak gradient `G`.
 * `TendstoWeakLp p U g g₀`: weak convergence in `Lᵖ(U; ℝⁿ)`, with uniformly bounded norms.
+* `IsC2DefiningFunction Ω ρ`: `ρ ∈ C²(ℝⁿ)`, `Ω = {ρ < 0}` and `∇ρ ≠ 0` on `{ρ = 0}`; and
+  `unitNormal ρ = ∇ρ/|∇ρ|` (`0` where `∇ρ = 0`), the outer unit normal on `∂Ω`.
+* `IsJohnDomain Ω L₀ x₀`: `Ω` is an `L₀`-John domain with base point `x₀` (distance-carrot form);
+  `closedCube x s`: the closed cube of side `s` centred at `x`.
 -/
 
 @[expose] public section

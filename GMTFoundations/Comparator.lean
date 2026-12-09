@@ -12,11 +12,11 @@ public import GMTFoundations
 
 A small API-regression smoke test for the public import.
 
-This file restates the fourteen headline theorems of `GMTFoundations` through the public import
+This file restates the seventeen headline theorems of `GMTFoundations` through the public import
 only, and discharges each by `exact` from the library. It guards against an accidental rename,
 signature drift, or a `Statements/*` file dropping out of the import graph.
 
-The standalone comparator challenge workspace in `challenges/` restates the same fourteen
+The standalone comparator challenge workspace in `challenges/` restates the same seventeen
 statements over `Mathlib` only, for an independent check; see `challenges/README.md` and
 `formalization.yaml`.
 
@@ -103,5 +103,20 @@ theorem challenge_sbvLipschitzComp : SBVLipschitzCompStatement n :=
 /-- Challenge: subtracting a `W^{1,p}` function preserves `GSBV^p` (Dal Maso–Francfort–Toader). -/
 theorem challenge_gsbvSobolevShift : GSBVSobolevShiftStatement n p :=
   gsbvSobolevShift
+
+/-- Challenge: `ℋ^{n-1}(∂Ω) < ∞` and `(ℋ^{n-1}⌊∂Ω, ∇ρ/|∇ρ|)` is a Gauss–Green pair of a bounded
+`C²` domain `Ω = {ρ < 0}` (EG Thm 5.16). -/
+theorem challenge_c2DomainGaussGreen : C2DomainGaussGreenStatement n :=
+  c2DomainGaussGreen
+
+/-- Challenge: the divergence theorem on a bounded `C²` domain for fields continuous up to the
+boundary (EG Thm 5.16). -/
+theorem challenge_c2DomainDivergence : C2DomainDivergenceStatement n :=
+  c2DomainDivergence
+
+/-- Challenge: Hurri-Syrjänen's improved Poincaré inequality on John domains (`p = 2`, weight
+`d^{1/2}`). -/
+theorem challenge_hurriSyrjanen : HurriSyrjanenStatement n :=
+  hurriSyrjanen
 
 end GMTFoundations.Comparator

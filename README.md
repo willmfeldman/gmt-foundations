@@ -10,9 +10,11 @@ compactness with compact boundary trace on the unit ball; and the free-discontin
 `SBV` and `GSBV^p` functions, following L. Ambrosio, N. Fusco and D. Pallara, *Functions of
 Bounded Variation and Free Discontinuity Problems*, Oxford University Press, 2000: Ambrosio's
 `SBV` compactness theorem, the diffuse coarea formula, gluing along Caccioppoli partitions, the
-Lipschitz chain rule, and Sobolev perturbations of `GSBV^p` functions.
+Lipschitz chain rule, and Sobolev perturbations of `GSBV^p` functions; and the divergence theorem
+on bounded `C²` domains, for vector fields that are only continuous up to the boundary; and
+Hurri-Syrjänen's improved Poincaré inequality on John domains.
 
-The library has about 55,000 lines of Lean. It is sorry-free, and each of the fourteen headline
+The library has about 60,000 lines of Lean. It is sorry-free, and each of the seventeen headline
 theorems below depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 (`#print axioms`, checked in CI).
 
@@ -39,10 +41,14 @@ theirs.
 | 12 | Gluing `SBV` functions along a finite Caccioppoli partition | `sbvGluing` | AFP Ch. 3 |
 | 13 | Lipschitz chain rule in `SBV` | `sbvLipschitzComp` | AFP Ch. 3 |
 | 14 | Sobolev perturbations of `GSBV^p` functions | `gsbvSobolevShift` | DMFT; EG §6.1 |
+| 15 | Gauss–Green pair of a bounded `C²` domain | `c2DomainGaussGreen` | EG Thm 5.16 |
+| 16 | Divergence theorem on a bounded `C²` domain, fields continuous up to the boundary | `c2DomainDivergence` | EG Thm 5.16 |
+| 17 | Improved Poincaré inequality on John domains (`p = 2`, weight `d^{1/2}`) | `hurriSyrjanen` | HS |
 
 Miśkiewicz is M. Miśkiewicz, *Discrete Reifenberg-type theorem*, Ann. Acad. Sci. Fenn. Math. 43
 (2018) (arXiv:1612.02461). DMFT is G. Dal Maso, G. A. Francfort and R. Toader, *Quasistatic
-crack growth in nonlinear elasticity*, Arch. Ration. Mech. Anal. 176 (2005), 165–225.
+crack growth in nonlinear elasticity*, Arch. Ration. Mech. Anal. 176 (2005), 165–225. HS is
+R. Hurri-Syrjänen, *An improved Poincaré inequality*, Proc. Amer. Math. Soc. 120 (1994), 213–222.
 `formalization.yaml` states each theorem in words.
 
 In words, for `n ≥ 2` and an open set `U ⊆ ℝⁿ` (with `S_u` the approximate discontinuity set and
@@ -60,6 +66,22 @@ In words, for `n ≥ 2` and an open set `U ⊆ ℝⁿ` (with `S_u` the approxima
 - **14.** If `1 < p`, `u ∈ GSBV^p(U)` and `h ∈ W^{1,p}(U)` with weak gradient `G`, then
   `u - h ∈ GSBV^p(U)`, `S_{u-h}` and `S_u` agree in `U` up to an `ℋ^{n-1}`-null set, and
   `∇(u - h) = ∇u - G` a.e. in `U`.
+
+Theorems 15 and 16 are about a bounded `Ω = {ρ < 0} ⊆ ℝⁿ`, `n ≥ 2`, where `ρ ∈ C²(ℝⁿ)` has
+`∇ρ ≠ 0` on `{ρ = 0}` (`IsC2DefiningFunction`), with outer unit normal `ν = ∇ρ/|∇ρ|`
+(`unitNormal`):
+
+- **15.** `ℋ^{n-1}(∂Ω) < ∞`, and `(ℋ^{n-1}⌊∂Ω, ν)` is a Gauss–Green pair of `Ω` in `ℝⁿ`.
+- **16.** If `F : ℝⁿ → ℝⁿ` is continuous on `Ω̄` and `C¹` in `Ω`, with `div F ∈ L¹(Ω)`, then
+  `∫_Ω div F = ∫_{∂Ω} ⟨F, ν⟩ dℋ^{n-1}`.
+
+Theorem 17 is about an open `L₀`-John domain `Ω ⊆ ℝⁿ`, `n ≥ 2`, with base point `x₀`
+(`IsJohnDomain`: every `x ∈ Ω` is joined to `x₀` by a curve `γ` in `Ω` with
+`|γ(t) − x| ≤ L₀ d(γ(t))`, where `d = dist(·, ℝⁿ \ Ω)`):
+
+- **17.** There is `C = C(n, L₀)` such that if `Q₀` is the closed cube of side `s` centred at `x₀`
+  with `s√n ≤ dist(Q₀, ℝⁿ \ Ω) ≤ 4s√n` and `f ∈ C¹(Ω)`, then
+  `‖f − f_{Q₀}‖_{L^{2n/(n−1)}(Ω)} ≤ C (∫_Ω |∇f|² d)^{1/2}`.
 
 For example, theorem 9, quoted from `GMTFoundations/Statements/Perimeter.lean` and
 `GMTFoundations/Perimeter/Criterion.lean` (inside `namespace GMTFoundations`):
@@ -82,7 +104,7 @@ where `E` has neither density `0` nor density `1`). These definitions are in
 
 ## Status
 
-All fourteen headline theorems are proved, with no `sorry`, `admit`, `axiom` declarations or
+All seventeen headline theorems are proved, with no `sorry`, `admit`, `axiom` declarations or
 `native_decide` anywhere in the library. Where the formal statements differ from the textbook
 ones:
 
@@ -106,6 +128,12 @@ ones:
   truncation `max(-k, min(u, k))` be in `SBV_loc` (equivalent to AFP's definition by the
   Lipschitz chain rule). Theorems 10–13 are stated for `SBV_loc(U)`; theorem 10 is stated with an
   `L^∞` bound and `θ ≡ 1`, `φ(t) = tᵖ` in AFP's notation.
+- Theorems 15 and 16 are for `n ≥ 2` and domains given by a global `C²` defining function. The
+  boundary measure is `ℋ^{n-1}` restricted to the topological boundary `∂Ω = {ρ = 0}`, which
+  for these domains is also the essential boundary.
+- Theorem 17 is the case `p = 2` of Hurri-Syrjänen's inequality, with the John condition in the
+  distance-carrot form and the mean taken over a central cube; the constant depends on `n` and
+  `L₀` only, and its dependence on `L₀` is not tracked.
 
 ## Proof routes
 
@@ -140,6 +168,18 @@ ones:
 - **Sobolev perturbations** approximate `u - h` by truncations, apply the `SBV` closure theorem,
   and obtain the jump-set clause by lower semicontinuity and outer regularity of
   `ℋ^{n-1}⌊S_u`.
+- **Divergence theorem on `C²` domains** smooths `1_Ω` along the level sets of `ρ`: with cutoffs
+  `g_k = H(-ρ/ε_k - 1)` one has `∫_Ω g_k div F = ∫ w_k ⟨F, ν⟩` for layer densities `w_k ≥ 0`
+  supported inside `Ω`. A uniform mass bound and theorem 4 give a Gauss–Green pair of `Ω`, the
+  structure theorem (theorem 8, with `∂ᵉΩ = ∂Ω`) identifies its measure as `ℋ^{n-1}⌊∂Ω`, and
+  testing against `ν` identifies its normal. Then `w_k dx ⇀ ℋ^{n-1}⌊∂Ω` against continuous
+  functions, which gives theorem 16 for fields continuous up to the boundary.
+- **Hurri-Syrjänen's inequality** follows the Boman–Bojarski chain method: each point of `Ω` lies
+  in a Whitney cube `P`, joined to the central cube by a chain of Whitney cubes along a John curve,
+  all contained in a fixed dilate of a ball around `P`. Then `|f − f_{Q₀}|` is bounded pointwise by
+  the oscillation on `P`, a sum of local oscillations over the dilated balls, and a base term. The
+  ball Sobolev–Poincaré inequality bounds each local oscillation by the weighted gradient
+  integral, bounded overlap sums them, and Bojarski's lemma controls the dilated sum.
 
 Supporting material includes the isodiametric inequality and `ℋⁿ = ℒⁿ`, the surface measure of
 the sphere as normalized Hausdorff measure, Jones β-numbers, Fréchet–Kolmogorov compactness in
@@ -162,6 +202,16 @@ compact case, part 1*, Ann. Inst. H. Poincaré Anal. Non Linéaire 1 (1984), 109
 toolkit (truncations, closure and lower semicontinuity under convergence in measure).
 `GMTFoundations/FreeDiscontinuity/Unconditional.lean` restates the toolkit theorems that take the
 five free-discontinuity statements as hypotheses (`…_of_statements`) without them.
+
+Version 0.7.0 adds harmonic-analysis and Sobolev tools on John domains: dyadic cubes and the
+Whitney decomposition of an open set with bounded overlap of the enlarged balls
+(E. M. Stein, *Singular integrals and differentiability properties of functions*, Princeton
+University Press, 1970, §VI.1); the Hardy–Littlewood maximal theorem (weak type `(1,1)` and strong
+type `(p,p)`); Bojarski's lemma (B. Bojarski, *Remarks on Sobolev imbedding inequalities*, Lecture
+Notes in Math. 1351, Springer, 1988); the Sobolev–Poincaré inequality on a ball from `L²` to
+`L^{2n/(n-1)}` (D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second
+Order*, Lemmas 7.12 and 7.16); John domains in the distance-carrot form, with Whitney chains along
+John curves (Boman's chain argument) and the local estimates on Whitney cubes.
 
 ## Build
 
@@ -187,12 +237,12 @@ exactly `propext`, `Classical.choice`, `Quot.sound`; and elaborates every challe
 
 ## Formalization metadata and comparator challenges
 
-`formalization.yaml` records the fourteen headline theorems (Lean names, files, sources and
+`formalization.yaml` records the seventeen headline theorems (Lean names, files, sources and
 plain-language statements), the pinned toolchain, the expected axioms, the AI-assistance
 disclosure and the comparator challenge inventory.
 
 `challenges/main-results` is a standalone comparator (`lake comparator`) challenge
-workspace covering the fourteen theorems. Its vocabulary modules import Mathlib only and state
+workspace covering the seventeen theorems. Its vocabulary modules import Mathlib only and state
 the theorems with every notion defined inline, `Challenge.lean` imports that vocabulary (and
 otherwise only Mathlib) and states them with `sorry`, and
 `Solution.lean` proves them from the library. Ordinary CI only elaborates these files. Exact
@@ -205,10 +255,13 @@ statement equality and the permitted-axiom check are established by the release 
 - `GMTFoundations/Defs/`: the vocabulary (Euclidean space, normalized Hausdorff and sphere
   measures, divergence and test fields, Gauss–Green pairs, reduced and essential boundaries,
   rectifiability, Jones numbers, weak gradients, total variation, the derivative measure `|Du|`,
-  approximate limits, jump sets, approximate gradients, `SBV`, `GSBV` and `GSBV^p`).
+  approximate limits, jump sets, approximate gradients, `SBV`, `GSBV` and `GSBV^p`, `C²` defining
+  functions and their unit normal, John domains and closed cubes).
 - `GMTFoundations/Statements/`: the headline statements as named `Prop`s.
 - `GMTFoundations/Sobolev/`: Sobolev and `Lᵖ` tools, weak `Lᵖ` convergence and compactness, local
-  Rellich compactness, and the Rellich theorem with trace.
+  Rellich compactness, the Rellich theorem with trace, the Sobolev–Poincaré inequality on a ball
+  (`BallSobolevPoincare/`), and Whitney chains, local estimates and Hurri-Syrjänen's inequality
+  on John domains (`John/`).
 - `GMTFoundations/Reifenberg/`: β-numbers, the Reifenberg construction, and the discrete and
   rectifiable Reifenberg theorems.
 - `GMTFoundations/Perimeter/`: Gauss–Green pairs, density estimates, blow-ups, the structure
@@ -222,10 +275,14 @@ statement equality and the permitted-axiom check are established by the release 
 - `GMTFoundations/FreeDiscontinuity/`: approximate limits and gradients, jump sets, `SBV_loc` and
   `GSBV` calculus, Ambrosio's compactness theorem and the other free-discontinuity theorems
   and their consequences for `GSBV`.
+- `GMTFoundations/Domain/`: bounded `C²` domains `{ρ < 0}`: smoothing along level sets, the
+  essential boundary, the Gauss–Green pair and the divergence theorem.
+- `GMTFoundations/Harmonic/`: dyadic cubes, the Whitney decomposition, the Hardy–Littlewood
+  maximal theorem and Bojarski's lemma.
 - `GMTFoundations/DeGiorgi/`: Caccioppoli inequalities and De Giorgi iteration.
 - `GMTFoundations/Measure/`, `GMTFoundations/Common/`: Lusin's theorem, convergence in measure,
   weak compactness of measures, concentration–compactness; divergence as a sum of partial
-  derivatives.
+  derivatives; loop erasure and telescoping along chains of cubes.
 - `GMTFoundations/Vendor/Isoperimetric/`: vendored Brunn–Minkowski and Prékopa–Leindler
   inequalities.
 - `GMTFoundations/Comparator.lean`: the API smoke-test target.
@@ -255,8 +312,12 @@ The Lean proofs were written by AI coding agents (Claude, by Anthropic) under th
 mathematical direction and review. The theorem statements and proof routes were reviewed by the
 author, except for the free-discontinuity theory added in version 0.6.0
 (`GMTFoundations/FreeDiscontinuity/` and its supporting `BV/` files), which was written under the
-author's direction and whose review by the author is still to come. Correctness rests on Lean's
-kernel check, together with the comparator challenges in `challenges/`.
+author's direction and whose review by the author is still to come, and except for the material
+added in version 0.7.0 (`GMTFoundations/Domain/`, `GMTFoundations/Harmonic/`,
+`GMTFoundations/Sobolev/BallSobolevPoincare/` and `GMTFoundations/Sobolev/John/`), which was
+likewise written under the author's direction and whose review by the author is still to come.
+Correctness rests on Lean's kernel check, together with the comparator challenges in
+`challenges/`.
 
 ## License
 

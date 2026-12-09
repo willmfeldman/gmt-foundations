@@ -5,10 +5,12 @@ module
 public import Vocabulary.Main
 public import Vocabulary.Rellich
 public import Vocabulary.FreeDiscontinuity
+public import Vocabulary.Domain
+public import Vocabulary.John
 
 @[expose] public section
 
-/-! # Challenge: the fourteen headline theorems of GMTFoundations
+/-! # Challenge: the seventeen headline theorems of GMTFoundations
 
 Vocabulary: `Vocabulary.lean`. -/
 
@@ -59,4 +61,13 @@ theorem challenge_sbv_lipschitz_comp (n : ℕ) : SBVLipschitzCompClaim n := by
   sorry
 
 theorem challenge_gsbv_sobolev_shift (n : ℕ) (p : ℝ) : GSBVSobolevShiftClaim n p := by
+  sorry
+
+theorem challenge_c2_domain_gauss_green (n : ℕ) : C2DomainGaussGreenClaim n := by
+  sorry
+
+theorem challenge_c2_domain_divergence (n : ℕ) : C2DomainDivergenceClaim n := by
+  sorry
+
+theorem challenge_hurri_syrjanen (n : ℕ) : HurriSyrjanenClaim n := by
   sorry

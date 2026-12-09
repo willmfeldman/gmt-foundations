@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this Lean formalization, please cite it using this metadata."
 title: "GMT Foundations: sets of finite perimeter, Reifenberg theorems, Sobolev compactness, and SBV functions in Lean"
-version: "0.6.0"
-date-released: "2026-12-08"
+version: "0.7.0"
+date-released: "2026-12-09"
 license: "Apache-2.0"
 repository-code: "https://github.com/willmfeldman/gmt-foundations"
 authors:
@@ -16,7 +16,9 @@ abstract: >-
   Valtorta for hyperplanes, Rellich–Kondrachov compactness with compact boundary trace, and the
   free-discontinuity theory of SBV and GSBV^p functions (Ambrosio's SBV compactness theorem, the
   diffuse coarea formula, gluing along Caccioppoli partitions, the Lipschitz chain rule, and
-  Sobolev perturbations of GSBV^p functions).
+  Sobolev perturbations of GSBV^p functions), and the divergence theorem on bounded C² domains
+  for vector fields continuous up to the boundary, and Hurri-Syrjänen's improved Poincaré
+  inequality on John domains.
 keywords:
   - Lean
   - Mathlib
@@ -28,6 +30,9 @@ keywords:
   - functions of bounded variation
   - SBV functions
   - free discontinuity problems
+  - divergence theorem
+  - Poincaré inequality
+  - John domains
 references:
   - type: book
     authors:
@@ -105,3 +110,40 @@ references:
     start: 165
     end: 225
     year: 2005
+  - type: book
+    authors:
+      - family-names: Stein
+        given-names: "Elias M."
+    title: "Singular Integrals and Differentiability Properties of Functions"
+    collection-title: "Princeton Mathematical Series"
+    publisher:
+      name: "Princeton University Press"
+    year: 1970
+  - type: book
+    authors:
+      - family-names: Gilbarg
+        given-names: David
+      - family-names: Trudinger
+        given-names: "Neil S."
+    title: "Elliptic Partial Differential Equations of Second Order"
+    publisher:
+      name: "Springer"
+    year: 2001
+  - type: article
+    authors:
+      - family-names: Bojarski
+        given-names: Bogdan
+    title: "Remarks on Sobolev imbedding inequalities"
+    collection-title: "Lecture Notes in Mathematics"
+    volume: "1351"
+    year: 1988
+  - type: article
+    authors:
+      - family-names: Hurri-Syrjänen
+        given-names: Ritva
+    title: "An improved Poincaré inequality"
+    journal: "Proceedings of the American Mathematical Society"
+    volume: "120"
+    start: "213"
+    end: "222"
+    year: 1994

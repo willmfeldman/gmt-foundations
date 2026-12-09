@@ -43,10 +43,13 @@ automation:
         The Lean proofs were written by AI coding agents (Claude) under the author's mathematical
         direction and review. The theorem statements and proof routes were reviewed by the author,
         except for the free-discontinuity theory added in version 0.6.0, which was written under
-        the author's direction and whose review by the author is still to come. Correctness rests
-        on Lean's kernel check, together with the comparator challenges in challenges/.
+        the author's direction and whose review by the author is still to come, and except for the
+        divergence theorem on C² domains and the harmonic-analysis and John-domain material added
+        in version 0.7.0, which were likewise written under the author's direction and whose
+        review by the author is still to come. Correctness rests on Lean's kernel check, together
+        with the comparator challenges in challenges/.
 
-# The fourteen headline theorems. Each is stated in the library as `theorem foo : FooStatement n`,
+# The seventeen headline theorems. Each is stated in the library as `theorem foo : FooStatement n`,
 # where `statement_interface` is a named Prop in GMTFoundations/Statements/.
 targets:
   - id: "rellich-trace"
@@ -284,13 +287,63 @@ targets:
       ∇(u − h) = ∇u − G a.e. in U. GSBV is defined by truncation: u is a.e. measurable and
       every truncation max(−k, min(u, k)), k ∈ ℕ, is in SBV_loc(U).
 
+  - id: "c2-domain-gauss-green"
+    title: "Gauss–Green pair of a bounded C² domain"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.c2DomainGaussGreen"
+    lean_file: "GMTFoundations/Domain/GaussGreen.lean"
+    statement_interface: "GMTFoundations.C2DomainGaussGreenStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_c2_domain_gauss_green"
+    source: >-
+      Evans–Gariepy (revised edition, 2015), Theorem 5.16 (Gauss–Green theorem), for a bounded
+      domain with C² boundary.
+    statement: >-
+      For n ≥ 2, let Ω = {ρ < 0} ⊆ ℝⁿ be bounded, where ρ ∈ C²(ℝⁿ) has ∇ρ ≠ 0 on {ρ = 0}. Then
+      ℋ^{n-1}(∂Ω) < ∞, and (ℋ^{n-1}⌊∂Ω, ∇ρ/|∇ρ|) is a Gauss–Green pair of Ω in ℝⁿ:
+      ∫_Ω div φ = ∫_{∂Ω} φ · ∇ρ/|∇ρ| dℋ^{n-1} for every φ ∈ C^∞_c(ℝⁿ; ℝⁿ).
+
+  - id: "c2-domain-divergence"
+    title: "Divergence theorem on a bounded C² domain"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.c2DomainDivergence"
+    lean_file: "GMTFoundations/Domain/Divergence.lean"
+    statement_interface: "GMTFoundations.C2DomainDivergenceStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_c2_domain_divergence"
+    source: >-
+      Evans–Gariepy (revised edition, 2015), Theorem 5.16, for a bounded domain with C²
+      boundary, extended to fields that are only continuous up to the boundary.
+    statement: >-
+      For n ≥ 2, let Ω = {ρ < 0} ⊆ ℝⁿ be bounded, where ρ ∈ C²(ℝⁿ) has ∇ρ ≠ 0 on {ρ = 0}, and
+      let F : ℝⁿ → ℝⁿ be continuous on the closure of Ω and C¹ in Ω, with div F ∈ L¹(Ω). Then
+      ∫_Ω div F = ∫_{∂Ω} F · ∇ρ/|∇ρ| dℋ^{n-1}. The field F need not be C¹ up to the boundary.
+
+  - id: "hurri-syrjanen"
+    title: "Hurri-Syrjänen's improved Poincaré inequality on John domains"
+    kind: "headline-theorem"
+    lean_name: "GMTFoundations.hurriSyrjanen"
+    lean_file: "GMTFoundations/Sobolev/John/HurriSyrjanen.lean"
+    statement_interface: "GMTFoundations.HurriSyrjanenStatement"
+    challenge: "challenges/main-results"
+    challenge_theorem: "challenge_hurri_syrjanen"
+    source: >-
+      R. Hurri-Syrjänen, An improved Poincaré inequality, Proc. Amer. Math. Soc. 120 (1994),
+      213–222, case p = 2 with weight d^{1/2}.
+    statement: >-
+      For n ≥ 2 and L₀ > 0 there is C such that: if Ω ⊆ ℝⁿ is an open L₀-John domain with base
+      point x₀ (every x ∈ Ω is joined to x₀ by a curve γ in Ω with |γ(t) − x| ≤ L₀ d(γ(t)),
+      d = dist(·, ℝⁿ \ Ω)), Q₀ is the closed cube of side s centred at x₀ with
+      s√n ≤ dist(Q₀, ℝⁿ \ Ω) ≤ 4 s√n, and f ∈ C¹(Ω), then
+      ‖f − f_{Q₀}‖_{L^{2n/(n−1)}(Ω)} ≤ C (∫_Ω |∇f|² d)^{1/2}.
+
 
 comparator:
   smoke_test:
     lean_file: "GMTFoundations/Comparator.lean"
     lake_target: "GMTFoundationsComparator"
     purpose: >-
-      API-regression smoke tests: the root import exposes the fourteen headline theorems, each
+      API-regression smoke tests: the root import exposes the seventeen headline theorems, each
       discharging its named statement interface. It imports the library, so it certifies
       nothing on its own and is not a substitute for the external comparator challenges.
   external_challenges:
@@ -328,8 +381,11 @@ comparator:
           - "challenge_sbv_gluing"
           - "challenge_sbv_lipschitz_comp"
           - "challenge_gsbv_sobolev_shift"
+          - "challenge_c2_domain_gauss_green"
+          - "challenge_c2_domain_divergence"
+          - "challenge_hurri_syrjanen"
         checks: >-
-          All fourteen headline theorems in one workspace, with every notion defined from
+          All seventeen headline theorems in one workspace, with every notion defined from
           Mathlib in the vocabulary modules. Rellich–Kondrachov compactness with compact trace is stated with Mathlib's
           gradient, MemLp, Bochner integrals and the surface measure Measure.toSphere. The
           discrete and rectifiable Reifenberg theorems for hyperplanes use the Jones numbers, the
@@ -344,13 +400,16 @@ comparator:
           absolutely continuous with respect to Lebesgue measure), SBV_loc, GSBV by truncation,
           GSBV^p, W^{1,p} with a weak gradient, and weak L^p convergence; these definitions are
           definitionally the library's, so those five challenges certify the statements in this
-          vocabulary, not equivalence with other textbook definitions of SBV and GSBV.
+          vocabulary, not equivalence with other textbook definitions of SBV and GSBV. The two
+          C²-domain theorems use C² defining functions (Ω = {ρ < 0}, ∇ρ ≠ 0 on {ρ = 0}), the unit
+          normal ∇ρ/|∇ρ|, the normalized Hausdorff measure on the topological boundary and the
+          Gauss–Green pairs of the perimeter challenges.
 
 ci:
   workflow: ".github/workflows/ci.yml"
   expected_check: >-
     lake build with warnings as errors, API smoke-test target, formalization.yaml validation,
-    Lean-name resolution, exact axiom check on the fourteen targets, proof-integrity scan, and
+    Lean-name resolution, exact axiom check on the seventeen targets, proof-integrity scan, and
     elaboration of every challenge workspace's Vocabulary, Challenge and Solution sources.
   release_workflow: ".github/workflows/release-comparator.yml"
   release_check: >-

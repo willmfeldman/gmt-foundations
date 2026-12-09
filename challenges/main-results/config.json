@@ -15,8 +15,15 @@
     "challenge_sbv_diffuse_coarea",
     "challenge_sbv_gluing",
     "challenge_sbv_lipschitz_comp",
-    "challenge_gsbv_sobolev_shift"
+    "challenge_gsbv_sobolev_shift",
+    "challenge_c2_domain_gauss_green",
+    "challenge_c2_domain_divergence",
+    "challenge_hurri_syrjanen"
   ],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": false
 }

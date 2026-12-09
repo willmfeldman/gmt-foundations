@@ -1,7 +1,7 @@
 name = "gmt_foundations"
-version = "0.6.0"
-description = "Lean 4 formalization of geometric measure theory and Sobolev foundations: De Giorgi–Federer structure theory of sets of locally finite perimeter, Naber–Valtorta Reifenberg theorems for hyperplanes, Rellich–Kondrachov compactness with compact trace, and SBV/GSBV free-discontinuity theory (Ambrosio compactness, diffuse coarea, gluing, Lipschitz chain rule)"
-keywords = ["math", "mathlib", "geometric-measure-theory", "finite-perimeter", "reifenberg", "sobolev", "bounded-variation", "sbv", "free-discontinuity"]
+version = "0.7.0"
+description = "Lean 4 formalization of geometric measure theory and Sobolev foundations: De Giorgi–Federer structure theory of sets of locally finite perimeter, Naber–Valtorta Reifenberg theorems for hyperplanes, Rellich–Kondrachov compactness with compact trace, SBV/GSBV free-discontinuity theory (Ambrosio compactness, diffuse coarea, gluing, Lipschitz chain rule), and the divergence theorem on C² domains"
+keywords = ["math", "mathlib", "geometric-measure-theory", "finite-perimeter", "reifenberg", "sobolev", "bounded-variation", "sbv", "free-discontinuity", "divergence-theorem"]
 defaultTargets = ["GMTFoundations"]
 # Dependents that require a release tag download the prebuilt build archive instead of compiling.
 preferReleaseBuild = true
